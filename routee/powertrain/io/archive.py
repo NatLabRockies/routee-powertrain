@@ -149,6 +149,25 @@ def _ensure_digest(model: Model, model_bytes: bytes) -> None:
     metadata.model_digest = current_digest
 
 
+def check_pickle_allowed(
+    estimator_type: str, estimator_cls, allow_pickle: bool
+) -> None:
+    """Raise unless a pickle-backed estimator was explicitly allowed.
+
+    Unpickling a binary runs arbitrary code. The stored digests do not prevent
+    this: they are unkeyed hashes that travel inside the artifact, so whoever
+    can write the binary can also rewrite them. The only safe default is to
+    refuse to unpickle until the caller states that the source is trusted.
+    """
+    if getattr(estimator_cls, "uses_pickle", False) and not allow_pickle:
+        raise ValueError(
+            f"Refusing to load a '{estimator_type}' estimator: its binary is a "
+            "pickle, and loading a pickle can run arbitrary code. If you trust "
+            "the source of this model, load it again with allow_pickle=True "
+            "(or --allow-pickle on the command line)."
+        )
+
+
 def _verify_digest(metadata: Metadata, model_bytes: bytes) -> None:
     """Verify a loaded artifact against its recorded digests, when present.
 
@@ -157,6 +176,11 @@ def _verify_digest(metadata: Metadata, model_bytes: bytes) -> None:
     recomputation from the (validated) metadata means identity-relevant fields
     were edited after minting — warn. Models saved before digests existed have
     neither field and skip both checks.
+
+    These checks find accidental corruption and edits. They do not
+    authenticate the artifact: anyone who can change the binary can also
+    recompute both values. Protection against an untrusted binary comes from
+    ``check_pickle_allowed``.
     """
     from routee.powertrain.core.digest import compute_model_digest, estimator_sha256
 
@@ -227,8 +251,20 @@ def _verify_input_contract(metadata: Metadata, estimator) -> None:
         )
 
 
-def _model_from_metadata_and_bytes(metadata_dict: dict, model_bytes: bytes) -> Model:
-    """Reconstruct a Model from a parsed metadata dict and raw model bytes."""
+def _model_from_metadata_and_bytes(
+    metadata_dict: dict, model_bytes: bytes, *, allow_pickle: bool = False
+) -> Model:
+    """Reconstruct a Model from a parsed metadata dict and raw model bytes.
+
+    Args:
+        metadata_dict: the parsed ``metadata.json``
+        model_bytes: the raw estimator binary
+        allow_pickle: if True, load estimators whose binary is a pickle
+            (e.g. NGBoost). Unpickling runs arbitrary code, so only set this
+            for a model from a source you trust. Default False.
+
+    Returns: a Model instance
+    """
     from routee.powertrain.core.model import Model
 
     schema_version = metadata_dict.get("schema_version")
@@ -252,6 +288,7 @@ def _model_from_metadata_and_bytes(metadata_dict: dict, model_bytes: bytes) -> M
             f"Estimator type '{estimator_type_str}' is not registered. "
             f"Available types: {list(registry.keys())}"
         )
+    check_pickle_allowed(estimator_type_str, estimator_cls, allow_pickle)
 
     metadata = Metadata.model_validate(metadata_dict)
     # Verify against the raw bytes as read, before deserializing the binary.
@@ -461,12 +498,17 @@ def save_to_registry(
     return model_id
 
 
-def load_model_directory(path: Union[str, Path]) -> Model:
+def load_model_directory(
+    path: Union[str, Path], *, allow_pickle: bool = False
+) -> Model:
     """
     Load a model from a directory containing metadata.json and a binary model file.
 
     Args:
         path: the directory path to read from
+        allow_pickle: if True, load estimators whose binary is a pickle
+            (e.g. NGBoost). Unpickling runs arbitrary code, so only set this
+            for a model from a source you trust. Default False.
 
     Returns: a Model instance
     """
@@ -479,7 +521,9 @@ def load_model_directory(path: Union[str, Path]) -> Model:
     model_filename = _model_filename(metadata_dict)
 
     model_bytes = (path / model_filename).read_bytes()
-    return _model_from_metadata_and_bytes(metadata_dict, model_bytes)
+    return _model_from_metadata_and_bytes(
+        metadata_dict, model_bytes, allow_pickle=allow_pickle
+    )
 
 
 def read_directory_metadata(path: Union[str, Path]) -> dict:
@@ -526,12 +570,15 @@ def save_archive(model: Model, path: Union[str, Path]) -> None:
         zf.writestr(model_filename, model_bytes)
 
 
-def load_archive(path: Union[str, Path]) -> Model:
+def load_archive(path: Union[str, Path], *, allow_pickle: bool = False) -> Model:
     """
     Load a model from a ZIP archive.
 
     Args:
         path: the path to the .zip file
+        allow_pickle: if True, load estimators whose binary is a pickle
+            (e.g. NGBoost). Unpickling runs arbitrary code, so only set this
+            for a model from a source you trust. Default False.
 
     Returns: a Model instance
     """
@@ -543,15 +590,20 @@ def load_archive(path: Union[str, Path]) -> Model:
         metadata_dict = json.loads(zf.read(METADATA_FILENAME))
         model_filename = _model_filename(metadata_dict)
         model_bytes = zf.read(model_filename)
-        return _model_from_metadata_and_bytes(metadata_dict, model_bytes)
+        return _model_from_metadata_and_bytes(
+            metadata_dict, model_bytes, allow_pickle=allow_pickle
+        )
 
 
-def load_archive_bytes(data: bytes) -> Model:
+def load_archive_bytes(data: bytes, *, allow_pickle: bool = False) -> Model:
     """
     Load a model from in-memory ZIP archive bytes.
 
     Args:
         data: the raw bytes of the zip archive
+        allow_pickle: if True, load estimators whose binary is a pickle
+            (e.g. NGBoost). Unpickling runs arbitrary code, so only set this
+            for a model from a source you trust. Default False.
 
     Returns: a Model instance
     """
@@ -559,7 +611,9 @@ def load_archive_bytes(data: bytes) -> Model:
         metadata_dict = json.loads(zf.read(METADATA_FILENAME))
         model_filename = _model_filename(metadata_dict)
         model_bytes = zf.read(model_filename)
-        return _model_from_metadata_and_bytes(metadata_dict, model_bytes)
+        return _model_from_metadata_and_bytes(
+            metadata_dict, model_bytes, allow_pickle=allow_pickle
+        )
 
 
 def read_archive_metadata(path: Union[str, Path]) -> dict:
@@ -608,12 +662,15 @@ def save_tar_archive(model: Model, path: Union[str, Path]) -> None:
         tf.addfile(model_info, BytesIO(model_bytes))
 
 
-def load_tar_archive(path: Union[str, Path]) -> Model:
+def load_tar_archive(path: Union[str, Path], *, allow_pickle: bool = False) -> Model:
     """
     Load a model from a .tar.gz archive.
 
     Args:
         path: the path to the .tar.gz file
+        allow_pickle: if True, load estimators whose binary is a pickle
+            (e.g. NGBoost). Unpickling runs arbitrary code, so only set this
+            for a model from a source you trust. Default False.
 
     Returns: a Model instance
     """
@@ -632,7 +689,9 @@ def load_tar_archive(path: Union[str, Path]) -> Model:
             raise ValueError(f"Could not extract {model_filename} from {path}")
         model_bytes = model_file.read()
 
-        return _model_from_metadata_and_bytes(metadata_dict, model_bytes)
+        return _model_from_metadata_and_bytes(
+            metadata_dict, model_bytes, allow_pickle=allow_pickle
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -670,22 +729,27 @@ def _unsupported_format_message(path: Path) -> str:
     )
 
 
-def load_model_from_path(path: Union[str, Path]) -> Model:
+def load_model_from_path(
+    path: Union[str, Path], *, allow_pickle: bool = False
+) -> Model:
     """
     Auto-detect format (directory, .zip, or .tar.gz) and load a model.
 
     Args:
         path: path to a model directory, .zip file, or .tar.gz file
+        allow_pickle: if True, load estimators whose binary is a pickle
+            (e.g. NGBoost). Unpickling runs arbitrary code, so only set this
+            for a model from a source you trust. Default False.
 
     Returns: a Model instance
     """
     path = Path(path)
     if path.is_dir():
-        return load_model_directory(path)
+        return load_model_directory(path, allow_pickle=allow_pickle)
     elif path.suffix == ".zip":
-        return load_archive(path)
+        return load_archive(path, allow_pickle=allow_pickle)
     elif path.name.endswith(".tar.gz") or path.suffix == ".tar":
-        return load_tar_archive(path)
+        return load_tar_archive(path, allow_pickle=allow_pickle)
     else:
         raise ValueError(_unsupported_format_message(path))
 

@@ -146,12 +146,14 @@ class LocalRegistry(ModelRegistry):
             fuzzy_threshold=fuzzy_threshold,
         )
 
-    def load(self, model_id: Union[str, ModelId]) -> Model:
+    def load(
+        self, model_id: Union[str, ModelId], *, allow_pickle: bool = False
+    ) -> Model:
         model_id = _resolve_model_id(model_id)
         full_path = self._schema_root / model_id.to_path()
         if not full_path.exists():
             raise FileNotFoundError(f"Model directory not found: {full_path}")
-        model = load_model_directory(full_path)
+        model = load_model_directory(full_path, allow_pickle=allow_pickle)
         assert_metadata_matches_id(model.metadata, model_id)
         return model
 

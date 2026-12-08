@@ -49,6 +49,14 @@ This should support usage of the following trainers:
 
 - `NGBoostTrainer`
 
+NGBoost models are saved as pickles (joblib). Loading a pickle can run arbitrary code, so the
+loaders refuse an NGBoost model unless you pass `allow_pickle=True`. Only do this for a model from
+a source you trust, such as a model you trained or the published model library:
+
+```python
+model = pt.load_model("chevrolet/colorado_diesel_ice/2020/ngb_stochastic_02107a97", allow_pickle=True)
+```
+
 ### PyTorch (for CNN training)
 
 To install the dependencies for the 1D-CNN training pipeline (PyTorch + ONNX export tooling):

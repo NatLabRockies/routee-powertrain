@@ -227,7 +227,9 @@ class S3Registry(ModelRegistry):
             fuzzy_threshold=fuzzy_threshold,
         )
 
-    def load(self, model_id: Union[str, ModelId]) -> Model:
+    def load(
+        self, model_id: Union[str, ModelId], *, allow_pickle: bool = False
+    ) -> Model:
         model_id = _resolve_model_id(model_id)
         dir_key = f"{self._s3_prefix()}/{model_id.to_path()}"
         # Fetch metadata to learn the model filename
@@ -239,7 +241,9 @@ class S3Registry(ModelRegistry):
 
         model_key = f"{dir_key}/{model_filename}"
         model_bytes = self._fetch_bytes(model_key)
-        model = _model_from_metadata_and_bytes(metadata_dict, model_bytes)
+        model = _model_from_metadata_and_bytes(
+            metadata_dict, model_bytes, allow_pickle=allow_pickle
+        )
         assert_metadata_matches_id(model.metadata, model_id)
         return model
 
