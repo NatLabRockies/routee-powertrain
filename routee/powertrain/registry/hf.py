@@ -222,7 +222,9 @@ class HFRegistry(ModelRegistry):
             fuzzy_threshold=fuzzy_threshold,
         )
 
-    def load(self, model_id: Union[str, ModelId]) -> Model:
+    def load(
+        self, model_id: Union[str, ModelId], *, allow_pickle: bool = False
+    ) -> Model:
         model_id = _resolve_model_id(model_id)
         dir_path = f"{self._repo_prefix()}/{model_id.to_path()}"
         # Fetch metadata to learn the model filename
@@ -233,7 +235,9 @@ class HFRegistry(ModelRegistry):
         model_filename = _model_filename(metadata_dict)
 
         model_bytes = self._fetch_bytes(f"{dir_path}/{model_filename}")
-        model = _model_from_metadata_and_bytes(metadata_dict, model_bytes)
+        model = _model_from_metadata_and_bytes(
+            metadata_dict, model_bytes, allow_pickle=allow_pickle
+        )
         assert_metadata_matches_id(model.metadata, model_id)
         return model
 

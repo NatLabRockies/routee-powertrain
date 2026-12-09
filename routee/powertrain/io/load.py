@@ -211,6 +211,8 @@ def _resolve_load_target(name_or_path: str, registry: ModelRegistry) -> ModelId:
 def load_model(
     name_or_path: Union[str, Path, ModelId],
     registry: Optional[ModelRegistry] = None,
+    *,
+    allow_pickle: bool = False,
 ) -> Model:
     """
     Load a pretrained model.
@@ -227,6 +229,9 @@ def load_model(
     Args:
         name_or_path: file/directory path or ModelId
         registry: optional ModelRegistry for remote loading
+        allow_pickle: if True, load estimators whose binary is a pickle
+            (e.g. NGBoost). Unpickling runs arbitrary code, so only set this
+            for a model from a source you trust. Default False.
 
     Returns: a routee-powertrain Model
 
@@ -250,13 +255,16 @@ def load_model(
     >>>
     >>> # latest version (no version segment)
     >>> model = pt.load_model("toyota/camry/2016/rf_default")
+    >>>
+    >>> # an NGBoost model, from a source you trust
+    >>> model = pt.load_model("toyota/camry/2016/ngb_default", allow_pickle=True)
 
     """
     # First assume the model is local
     if isinstance(name_or_path, (str, Path)):
         path = Path(name_or_path)
         if path.exists():
-            return Model.from_file(path)
+            return Model.from_file(path, allow_pickle=allow_pickle)
 
     # If not found locally, try loading from registry if it's a ModelId or a valid ModelId string
     if registry is None:
@@ -265,11 +273,11 @@ def load_model(
         registry = get_default_registry()
 
     if isinstance(name_or_path, ModelId):
-        return registry.load(name_or_path)
+        return registry.load(name_or_path, allow_pickle=allow_pickle)
 
     if isinstance(name_or_path, (str, Path)):
         mid = _resolve_load_target(str(name_or_path), registry)
-        return registry.load(mid)
+        return registry.load(mid, allow_pickle=allow_pickle)
 
     raise ValueError(
         f"Could not load model: {name_or_path}. "

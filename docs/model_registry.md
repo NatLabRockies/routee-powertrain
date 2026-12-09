@@ -309,7 +309,10 @@ document.addEventListener('DOMContentLoaded', () => {
       variantName: formatTitle(id.config_slug || '').replace("RF ", "Random Forest ").replace("NGB ", "NGBoost "),
       modelPath: model.path || '',
       yearRange: parseYears(id.year),
-      pySnippet: `import routee.powertrain as pt\n\nmodel = pt.load_model("${modelIdString}")`
+      // NGBoost binaries are pickles, which load only with an explicit opt-in.
+      pySnippet: model.architecture_tag === 'ngboost'
+        ? `import routee.powertrain as pt\n\nmodel = pt.load_model("${modelIdString}", allow_pickle=True)`
+        : `import routee.powertrain as pt\n\nmodel = pt.load_model("${modelIdString}")`
     };
   };
 

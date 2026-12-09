@@ -130,7 +130,7 @@ class TestTrainEstimatePipeline(TestCase):
         # test out writing and reading to file (directory format)
         outdir = self.out_path / "model_ngboost_rate"
         vehicle_model.to_file(outdir)
-        new_vehicle_model = pt.load_model(outdir)
+        new_vehicle_model = pt.load_model(outdir, allow_pickle=True)
         shutil.rmtree(outdir)
 
         # test round-tripping the inner estimator via its bytes primitive
@@ -152,7 +152,7 @@ class TestTrainEstimatePipeline(TestCase):
         # test out writing and reading to file (directory format)
         outdir = self.out_path / "model_ngboost_raw"
         vehicle_model.to_file(outdir)
-        new_vehicle_model = pt.load_model(outdir)
+        new_vehicle_model = pt.load_model(outdir, allow_pickle=True)
         shutil.rmtree(outdir)
 
         # test round-tripping the inner estimator via its bytes primitive

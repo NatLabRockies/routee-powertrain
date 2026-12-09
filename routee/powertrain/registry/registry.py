@@ -113,7 +113,9 @@ class ModelRegistry(ABC):
         return self.query(model_digest=digest, fuzzy=False)
 
     @abstractmethod
-    def load(self, model_id: Union[str, ModelId]) -> Model:
+    def load(
+        self, model_id: Union[str, ModelId], *, allow_pickle: bool = False
+    ) -> Model:
         """
         Download and deserialize a specific model.
 
@@ -121,6 +123,9 @@ class ModelRegistry(ABC):
             model_id: unique identifier for the model to load.
                 Can be a ModelId instance or a string path that will
                 be parsed via ``ModelId.from_path()``.
+            allow_pickle: if True, load estimators whose binary is a pickle
+                (e.g. NGBoost). Unpickling runs arbitrary code, so only set
+                this for a model from a source you trust. Default False.
 
         Returns: a fully deserialized Model instance
         """

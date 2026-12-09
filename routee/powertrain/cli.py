@@ -73,6 +73,13 @@ def _add_convert_v1_parser(subparsers) -> None:
     parser.add_argument(
         "--trim", default=None, help="Trim level (e.g. sport, le, active)."
     )
+    parser.add_argument(
+        "--allow-pickle",
+        action="store_true",
+        help="Allow loading estimators whose binary is a pickle (e.g. NGBoost). "
+        "Loading a pickle can run arbitrary code: only use this for models "
+        "from a source you trust.",
+    )
     parser.set_defaults(func=_run_convert_v1)
 
 
@@ -90,6 +97,7 @@ def _run_convert_v1(args: argparse.Namespace) -> int:
             engine=args.engine,
             trim=args.trim,
             version=args.version,
+            allow_pickle=args.allow_pickle,
         )
     except (ValueError, FileNotFoundError) as e:
         print(f"error: {e}", file=sys.stderr)
@@ -173,6 +181,13 @@ def _add_validate_physics_parser(subparsers) -> None:
         help="Exit non-zero when any model fails a check. Off by default, so "
         "this reports rather than gates.",
     )
+    parser.add_argument(
+        "--allow-pickle",
+        action="store_true",
+        help="Allow loading estimators whose binary is a pickle (e.g. NGBoost). "
+        "Loading a pickle can run arbitrary code: only use this for models "
+        "from a source you trust.",
+    )
     parser.set_defaults(func=_run_validate_physics)
 
 
@@ -249,7 +264,7 @@ def _run_validate_physics(args: argparse.Namespace) -> int:
 
     for name in targets:
         try:
-            model = load_model(name)
+            model = load_model(name, allow_pickle=args.allow_pickle)
         except Exception as e:
             # One unreachable model must not abandon the rest of the sweep.
             unloadable.append((name, f"{type(e).__name__}: {e}"))

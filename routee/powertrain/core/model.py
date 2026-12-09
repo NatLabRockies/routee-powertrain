@@ -81,7 +81,7 @@ class Model:
         return self.metadata.config.feature_set.feature_name_list
 
     @classmethod
-    def from_file(cls, file: Union[str, Path]):
+    def from_file(cls, file: Union[str, Path], *, allow_pickle: bool = False):
         """
         Load a vehicle model from a file or directory.
 
@@ -90,10 +90,13 @@ class Model:
 
         Args:
             file: the path to the file or directory to load
+            allow_pickle: if True, load estimators whose binary is a pickle
+                (e.g. NGBoost). Unpickling runs arbitrary code, so only set
+                this for a model from a source you trust. Default False.
 
         Returns: a powertrain vehicle
         """
-        return load_model_from_path(file)
+        return load_model_from_path(file, allow_pickle=allow_pickle)
 
     def to_file(self, file: Union[str, Path]):
         """

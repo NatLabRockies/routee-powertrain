@@ -15,6 +15,7 @@ from typing import List
 
 class NGBoostEstimator(Estimator):
     file_extension: str = ".joblib"
+    uses_pickle = True
 
     def __init__(self, ngboost) -> None:
         self.model = ngboost
@@ -44,6 +45,13 @@ class NGBoostEstimator(Estimator):
 
     @classmethod
     def from_bytes(cls, data: bytes) -> NGBoostEstimator:
+        """Deserialize an NGBoost model from joblib bytes.
+
+        Warning:
+            This unpickles ``data``, which can run arbitrary code. Only call it
+            on bytes from a source you trust. The model loaders guard this call
+            with ``allow_pickle``.
+        """
         if find_spec("joblib") is None:
             raise ImportError(
                 "The NGBoostEstimator estimator requires extra dependencies like joblib and ngboost. "

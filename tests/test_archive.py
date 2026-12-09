@@ -102,7 +102,7 @@ class TestArchiveRoundTrip(TestCase):
         model.to_file(outfile)
         self.assertTrue(outfile.exists())
 
-        loaded = pt.load_model(outfile)
+        loaded = pt.load_model(outfile, allow_pickle=True)
         r2 = loaded.predict(self.df)
         energy2 = round(r2.gallons_fastsim.sum(), 2)
 

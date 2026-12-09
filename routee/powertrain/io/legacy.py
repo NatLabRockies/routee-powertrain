@@ -38,7 +38,7 @@ from routee.powertrain.__about__ import MIGRATION_GUIDE_URL
 from routee.powertrain.core.metadata import Metadata
 from routee.powertrain.core.model_config import ModelConfig
 from routee.powertrain.core.provenance import LegacySource, TrainingSource
-from routee.powertrain.io.archive import save_model_directory
+from routee.powertrain.io.archive import check_pickle_allowed, save_model_directory
 from routee.powertrain.registry.model_id import ModelId
 from routee.powertrain.validation.errors import ModelErrors
 
@@ -185,6 +185,7 @@ def convert_legacy_json(
     provenance_source: Optional[TrainingSource] = None,
     version: int = 1,
     schema_version: int = 2,
+    allow_pickle: bool = False,
 ) -> List[Path]:
     """
     Convert a single legacy v1 JSON model file into v2 model directories.
@@ -229,6 +230,10 @@ def convert_legacy_json(
         Model version number (default 1).
     schema_version:
         Schema version to write into metadata (default 2).
+    allow_pickle:
+        If True, convert estimators whose binary is a pickle (e.g. NGBoost).
+        Unpickling runs arbitrary code, so only set this for a file from a
+        source you trust. Default False.
 
     Returns
     -------
@@ -410,6 +415,7 @@ def convert_legacy_json(
         # columns live once in the ``contract`` section (and embedded in the
         # binary).
         estimator_cls = REGISTERED_ESTIMATORS[estimator_type]
+        check_pickle_allowed(estimator_type, estimator_cls, allow_pickle)
         estimator = estimator_cls.from_bytes(model_bytes)
         estimator.bind_io_contract(config_obj)
         input_spec_dict = estimator.input_spec.model_dump(
@@ -471,6 +477,7 @@ def convert_legacy_model(
     engine: Optional[str] = None,
     trim: Optional[str] = None,
     version: int = 1,
+    allow_pickle: bool = False,
 ) -> List[Path]:
     """
     Convert a legacy v1 ``.json`` model file into one or more v2 model directories.
@@ -494,6 +501,9 @@ def convert_legacy_model(
         engine: e.g. ``"4cyl"``, ``"2.0tdi"``
         trim: e.g. ``"le"``, ``"sport"``
         version: registry version number to stamp (default 1)
+        allow_pickle: if True, convert estimators whose binary is a pickle
+            (e.g. NGBoost). Unpickling runs arbitrary code, so only set this
+            for a file from a source you trust. Default False.
 
     Returns:
         the list of created model directories
@@ -520,4 +530,5 @@ def convert_legacy_model(
         output_dir=output_dir,
         identity=identity,
         version=version,
+        allow_pickle=allow_pickle,
     )

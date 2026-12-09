@@ -611,6 +611,8 @@ def convert_library(
                 output_dir=output_dir,
                 identity=identity,
                 provenance_source=NLR_LIBRARY_SOURCE,
+                # The project's own v1 library is a trusted source.
+                allow_pickle=True,
             )
             all_created.extend(created)
         except Exception:

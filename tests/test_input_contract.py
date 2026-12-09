@@ -176,7 +176,7 @@ class TestInputContract(TestCase):
 
         outdir = self.out_path / "ngb_model"
         model.to_file(outdir)
-        loaded = pt.load_model(outdir)
+        loaded = pt.load_model(outdir, allow_pickle=True)
         loaded_spec = loaded.estimator.input_spec
         assert loaded_spec.input_columns is not None
         self.assertEqual(

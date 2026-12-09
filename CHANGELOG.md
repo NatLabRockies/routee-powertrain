@@ -4,6 +4,20 @@ All notable changes to this project are documented here.
 
 ## [2.1.0]
 
+### Security
+
+- Loading a model whose estimator binary is a pickle (`NGBoostEstimator`) now raises unless the
+  caller passes `allow_pickle=True`. Unpickling runs arbitrary code, so before this change, loading
+  an untrusted model archive could run code. The stored `estimator_sha256` and `model_digest` do
+  not prevent this: they are unkeyed hashes inside the artifact, so whoever can change the binary
+  can also recompute them. `allow_pickle` is a keyword argument of `load_model`,
+  `Model.from_file`, each `ModelRegistry.load`, the `io.archive` loaders, and
+  `convert_legacy_model`/`convert_legacy_json`. The `validate-physics` and `convert-v1` commands
+  accept `--allow-pickle`. Each load with `allow_pickle=True` logs a warning that states the risk
+  and links to [#75](https://github.com/NatLabRockies/routee-powertrain/issues/75). ONNX models are
+  not affected. To load one of the NGBoost models in the published library, pass
+  `allow_pickle=True`.
+
 ### Changed
 
 - `Model.predict` now clips each link's energy to the physical ceiling from

@@ -47,7 +47,8 @@ def backfill_registry(
     updated = 0
     for meta_path in sorted(schema_root.glob(f"**/{METADATA_FILENAME}")):
         model_dir = meta_path.parent
-        model = load_model_directory(model_dir)
+        # The project's own library is a trusted source.
+        model = load_model_directory(model_dir, allow_pickle=True)
 
         if model.estimator.input_spec.input_columns is not None and not force:
             print(f"skip (already has contract): {meta_path}")

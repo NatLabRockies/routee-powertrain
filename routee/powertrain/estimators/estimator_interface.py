@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import List, Literal, Optional
+from typing import ClassVar, List, Literal, Optional
 
 import pandas as pd
 from pydantic import BaseModel, ConfigDict
@@ -70,6 +70,11 @@ class Estimator(ABC):
 
     #: File extension used when serializing this estimator's binary in a ZIP archive.
     file_extension: str
+
+    #: True if :meth:`from_bytes` unpickles its input. Unpickling runs arbitrary
+    #: code, so the loaders refuse such estimators unless the caller passes
+    #: ``allow_pickle=True``.
+    uses_pickle: ClassVar[bool] = False
 
     #: Backing store for :attr:`input_spec`. A class-level default (the frozen,
     #: hence shareable, empty contract) so estimators that never set one still
