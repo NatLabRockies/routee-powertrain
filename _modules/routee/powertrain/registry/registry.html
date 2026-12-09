@@ -481,7 +481,9 @@ document.write(`
 <div class="viewcode-block" id="ModelRegistry.load">
 <a class="viewcode-back" href="../../../../api_docs.html#routee.powertrain.registry.registry.ModelRegistry.load">[docs]</a>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model_id</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ModelId</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Model</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">model_id</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ModelId</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Model</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Download and deserialize a specific model.</span>
 
@@ -489,6 +491,9 @@ document.write(`
 <span class="sd">            model_id: unique identifier for the model to load.</span>
 <span class="sd">                Can be a ModelId instance or a string path that will</span>
 <span class="sd">                be parsed via ``ModelId.from_path()``.</span>
+<span class="sd">            allow_pickle: if True, load estimators whose binary is a pickle</span>
+<span class="sd">                (e.g. NGBoost). Unpickling runs arbitrary code, so only set</span>
+<span class="sd">                this for a model from a source you trust. Default False.</span>
 
 <span class="sd">        Returns: a fully deserialized Model instance</span>
 <span class="sd">        """</span></div>

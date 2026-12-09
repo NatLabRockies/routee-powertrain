@@ -356,7 +356,7 @@ document.write(`
 <span></span><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Optional</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Optional</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">ConfigDict</span>
@@ -433,6 +433,11 @@ document.write(`
 
     <span class="c1">#: File extension used when serializing this estimator's binary in a ZIP archive.</span>
     <span class="n">file_extension</span><span class="p">:</span> <span class="nb">str</span>
+
+    <span class="c1">#: True if :meth:`from_bytes` unpickles its input. Unpickling runs arbitrary</span>
+    <span class="c1">#: code, so the loaders refuse such estimators unless the caller passes</span>
+    <span class="c1">#: ``allow_pickle=True``.</span>
+    <span class="n">uses_pickle</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
 
     <span class="c1">#: Backing store for :attr:`input_spec`. A class-level default (the frozen,</span>
     <span class="c1">#: hence shareable, empty contract) so estimators that never set one still</span>

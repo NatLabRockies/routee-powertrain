@@ -440,7 +440,7 @@ document.write(`
 <div class="viewcode-block" id="Model.from_file">
 <a class="viewcode-back" href="../../../../api_docs.html#routee.powertrain.core.model.Model.from_file">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">from_file</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">file</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">]):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_file</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">file</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Load a vehicle model from a file or directory.</span>
 
@@ -449,10 +449,13 @@ document.write(`
 
 <span class="sd">        Args:</span>
 <span class="sd">            file: the path to the file or directory to load</span>
+<span class="sd">            allow_pickle: if True, load estimators whose binary is a pickle</span>
+<span class="sd">                (e.g. NGBoost). Unpickling runs arbitrary code, so only set</span>
+<span class="sd">                this for a model from a source you trust. Default False.</span>
 
 <span class="sd">        Returns: a powertrain vehicle</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="n">load_model_from_path</span><span class="p">(</span><span class="n">file</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">load_model_from_path</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="n">allow_pickle</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Model.to_file">

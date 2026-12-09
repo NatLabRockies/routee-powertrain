@@ -464,6 +464,12 @@ Each training pipeline has its own set of dependencies.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">NGBoostTrainer</span></code></p></li>
 </ul>
+<p>NGBoost models are saved as pickles (joblib). Loading a pickle can run arbitrary code, so the
+loaders refuse an NGBoost model unless you pass <code class="docutils literal notranslate"><span class="pre">allow_pickle=True</span></code>. Only do this for a model from
+a source you trust, such as a model you trained or the published model library:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="s2">"chevrolet/colorado_diesel_ice/2020/ngb_stochastic_02107a97"</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
 </section>
 <section id="pytorch-for-cnn-training">
 <h3>PyTorch (for CNN training)<a class="headerlink" href="#pytorch-for-cnn-training" title="Link to this heading">#</a></h3>

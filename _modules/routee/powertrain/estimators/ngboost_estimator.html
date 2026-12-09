@@ -372,6 +372,7 @@ document.write(`
 <a class="viewcode-back" href="../../../../api_docs.html#routee.powertrain.estimators.ngboost_estimator.NGBoostEstimator">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">NGBoostEstimator</span><span class="p">(</span><span class="n">Estimator</span><span class="p">):</span>
     <span class="n">file_extension</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">".joblib"</span>
+    <span class="n">uses_pickle</span> <span class="o">=</span> <span class="kc">True</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ngboost</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">ngboost</span>
@@ -409,6 +410,13 @@ document.write(`
 <a class="viewcode-back" href="../../../../api_docs.html#routee.powertrain.estimators.ngboost_estimator.NGBoostEstimator.from_bytes">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_bytes</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NGBoostEstimator</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Deserialize an NGBoost model from joblib bytes.</span>
+
+<span class="sd">        Warning:</span>
+<span class="sd">            This unpickles ``data``, which can run arbitrary code. Only call it</span>
+<span class="sd">            on bytes from a source you trust. The model loaders guard this call</span>
+<span class="sd">            with ``allow_pickle``.</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">find_spec</span><span class="p">(</span><span class="s2">"joblib"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
                 <span class="s2">"The NGBoostEstimator estimator requires extra dependencies like joblib and ngboost. "</span>

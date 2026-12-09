@@ -574,6 +574,8 @@ document.write(`
 <span class="k">def</span><span class="w"> </span><span class="nf">load_model</span><span class="p">(</span>
     <span class="n">name_or_path</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">ModelId</span><span class="p">],</span>
     <span class="n">registry</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">ModelRegistry</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">allow_pickle</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Model</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Load a pretrained model.</span>
@@ -590,6 +592,9 @@ document.write(`
 <span class="sd">    Args:</span>
 <span class="sd">        name_or_path: file/directory path or ModelId</span>
 <span class="sd">        registry: optional ModelRegistry for remote loading</span>
+<span class="sd">        allow_pickle: if True, load estimators whose binary is a pickle</span>
+<span class="sd">            (e.g. NGBoost). Unpickling runs arbitrary code, so only set this</span>
+<span class="sd">            for a model from a source you trust. Default False.</span>
 
 <span class="sd">    Returns: a routee-powertrain Model</span>
 
@@ -613,13 +618,16 @@ document.write(`
 <span class="sd">    &gt;&gt;&gt;</span>
 <span class="sd">    &gt;&gt;&gt; # latest version (no version segment)</span>
 <span class="sd">    &gt;&gt;&gt; model = pt.load_model("toyota/camry/2016/rf_default")</span>
+<span class="sd">    &gt;&gt;&gt;</span>
+<span class="sd">    &gt;&gt;&gt; # an NGBoost model, from a source you trust</span>
+<span class="sd">    &gt;&gt;&gt; model = pt.load_model("toyota/camry/2016/ngb_default", allow_pickle=True)</span>
 
 <span class="sd">    """</span>
     <span class="c1"># First assume the model is local</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name_or_path</span><span class="p">,</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">)):</span>
         <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">name_or_path</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-            <span class="k">return</span> <span class="n">Model</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">Model</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="n">allow_pickle</span><span class="p">)</span>
 
     <span class="c1"># If not found locally, try loading from registry if it's a ModelId or a valid ModelId string</span>
     <span class="k">if</span> <span class="n">registry</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -628,11 +636,11 @@ document.write(`
         <span class="n">registry</span> <span class="o">=</span> <span class="n">get_default_registry</span><span class="p">()</span>
 
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name_or_path</span><span class="p">,</span> <span class="n">ModelId</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">registry</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">name_or_path</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">registry</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">name_or_path</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="n">allow_pickle</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name_or_path</span><span class="p">,</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">)):</span>
         <span class="n">mid</span> <span class="o">=</span> <span class="n">_resolve_load_target</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">name_or_path</span><span class="p">),</span> <span class="n">registry</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">registry</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">mid</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">registry</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">mid</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="n">allow_pickle</span><span class="p">)</span>
 
     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
         <span class="sa">f</span><span class="s2">"Could not load model: </span><span class="si">{</span><span class="n">name_or_path</span><span class="si">}</span><span class="s2">. "</span>

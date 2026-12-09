@@ -565,6 +565,7 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#routee.powertrain.estimators.estimator_interface.Estimator.output_column_specs"><code class="docutils literal notranslate"><span class="pre">Estimator.output_column_specs()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#routee.powertrain.estimators.estimator_interface.Estimator.predict"><code class="docutils literal notranslate"><span class="pre">Estimator.predict()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#routee.powertrain.estimators.estimator_interface.Estimator.to_bytes"><code class="docutils literal notranslate"><span class="pre">Estimator.to_bytes()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#routee.powertrain.estimators.estimator_interface.Estimator.uses_pickle"><code class="docutils literal notranslate"><span class="pre">Estimator.uses_pickle</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#routee.powertrain.estimators.estimator_interface.InputSpec"><code class="docutils literal notranslate"><span class="pre">InputSpec</span></code></a><ul class="nav section-nav flex-column">
@@ -591,6 +592,7 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#routee.powertrain.estimators.ngboost_estimator.NGBoostEstimator.output_column_specs"><code class="docutils literal notranslate"><span class="pre">NGBoostEstimator.output_column_specs()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#routee.powertrain.estimators.ngboost_estimator.NGBoostEstimator.predict"><code class="docutils literal notranslate"><span class="pre">NGBoostEstimator.predict()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#routee.powertrain.estimators.ngboost_estimator.NGBoostEstimator.to_bytes"><code class="docutils literal notranslate"><span class="pre">NGBoostEstimator.to_bytes()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#routee.powertrain.estimators.ngboost_estimator.NGBoostEstimator.uses_pickle"><code class="docutils literal notranslate"><span class="pre">NGBoostEstimator.uses_pickle</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#routee.powertrain.trainers.trainer.Trainer"><code class="docutils literal notranslate"><span class="pre">Trainer</span></code></a><ul class="nav section-nav flex-column">
@@ -658,7 +660,7 @@ returns every versioned identifier.</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="routee.powertrain.io.load.load_model">
-<span class="sig-prename descclassname"><span class="pre">routee.powertrain.io.load.</span></span><span class="sig-name descname"><span class="pre">load_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name_or_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#routee.powertrain.registry.model_id.ModelId" title="routee.powertrain.registry.model_id.ModelId"><span class="pre">ModelId</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">registry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#routee.powertrain.registry.registry.ModelRegistry" title="routee.powertrain.registry.registry.ModelRegistry"><span class="pre">ModelRegistry</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#routee.powertrain.core.model.Model" title="routee.powertrain.core.model.Model"><span class="pre">Model</span></a></span></span><a class="reference internal" href="_modules/routee/powertrain/io/load.html#load_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#routee.powertrain.io.load.load_model" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">routee.powertrain.io.load.</span></span><span class="sig-name descname"><span class="pre">load_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name_or_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#routee.powertrain.registry.model_id.ModelId" title="routee.powertrain.registry.model_id.ModelId"><span class="pre">ModelId</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">registry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#routee.powertrain.registry.registry.ModelRegistry" title="routee.powertrain.registry.registry.ModelRegistry"><span class="pre">ModelRegistry</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_pickle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#routee.powertrain.core.model.Model" title="routee.powertrain.core.model.Model"><span class="pre">Model</span></a></span></span><a class="reference internal" href="_modules/routee/powertrain/io/load.html#load_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#routee.powertrain.io.load.load_model" title="Link to this definition">#</a></dt>
 <dd><p>Load a pretrained model.</p>
 <p>Supports two loading modes:</p>
 <ol class="arabic simple">
@@ -674,6 +676,9 @@ paths may omit the <code class="docutils literal notranslate"><span class="pre">
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>name_or_path</strong> -- file/directory path or ModelId</p></li>
 <li><p><strong>registry</strong> -- optional ModelRegistry for remote loading</p></li>
+<li><p><strong>allow_pickle</strong> -- if True, load estimators whose binary is a pickle
+(e.g. NGBoost). Unpickling runs arbitrary code, so only set this
+for a model from a source you trust. Default False.</p></li>
 </ul>
 </dd>
 </dl>
@@ -697,6 +702,9 @@ paths may omit the <code class="docutils literal notranslate"><span class="pre">
 <span class="gp">&gt;&gt;&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># latest version (no version segment)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="s2">"toyota/camry/2016/rf_default"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># an NGBoost model, from a source you trust</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="s2">"toyota/camry/2016/ngb_default"</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -794,13 +802,18 @@ existed.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="routee.powertrain.core.model.Model.from_file">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/routee/powertrain/core/model.html#Model.from_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#routee.powertrain.core.model.Model.from_file" title="Link to this definition">#</a></dt>
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_pickle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/routee/powertrain/core/model.html#Model.from_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#routee.powertrain.core.model.Model.from_file" title="Link to this definition">#</a></dt>
 <dd><p>Load a vehicle model from a file or directory.</p>
 <p>Supports directories (containing metadata.json + binary),
 .zip archives, and .tar.gz archives.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>file</strong> -- the path to the file or directory to load</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file</strong> -- the path to the file or directory to load</p></li>
+<li><p><strong>allow_pickle</strong> -- if True, load estimators whose binary is a pickle
+(e.g. NGBoost). Unpickling runs arbitrary code, so only set
+this for a model from a source you trust. Default False.</p></li>
+</ul>
 </dd>
 </dl>
 <p>Returns: a powertrain vehicle</p>
@@ -1703,13 +1716,18 @@ returns every versioned identifier.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="routee.powertrain.registry.registry.ModelRegistry.load">
-<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#routee.powertrain.registry.model_id.ModelId" title="routee.powertrain.registry.model_id.ModelId"><span class="pre">ModelId</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#routee.powertrain.core.model.Model" title="routee.powertrain.core.model.Model"><span class="pre">Model</span></a></span></span><a class="reference internal" href="_modules/routee/powertrain/registry/registry.html#ModelRegistry.load"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#routee.powertrain.registry.registry.ModelRegistry.load" title="Link to this definition">#</a></dt>
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#routee.powertrain.registry.model_id.ModelId" title="routee.powertrain.registry.model_id.ModelId"><span class="pre">ModelId</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_pickle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#routee.powertrain.core.model.Model" title="routee.powertrain.core.model.Model"><span class="pre">Model</span></a></span></span><a class="reference internal" href="_modules/routee/powertrain/registry/registry.html#ModelRegistry.load"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#routee.powertrain.registry.registry.ModelRegistry.load" title="Link to this definition">#</a></dt>
 <dd><p>Download and deserialize a specific model.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>model_id</strong> -- unique identifier for the model to load.
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_id</strong> -- unique identifier for the model to load.
 Can be a ModelId instance or a string path that will
-be parsed via <code class="docutils literal notranslate"><span class="pre">ModelId.from_path()</span></code>.</p>
+be parsed via <code class="docutils literal notranslate"><span class="pre">ModelId.from_path()</span></code>.</p></li>
+<li><p><strong>allow_pickle</strong> -- if True, load estimators whose binary is a pickle
+(e.g. NGBoost). Unpickling runs arbitrary code, so only set
+this for a model from a source you trust. Default False.</p></li>
+</ul>
 </dd>
 </dl>
 <p>Returns: a fully deserialized Model instance</p>
@@ -1849,6 +1867,14 @@ pairing — along with the required input/output contract and the instance
 digest — is enforced exclusively at the <code class="docutils literal notranslate"><span class="pre">Model</span></code> save/load choke points
 (see <code class="docutils literal notranslate"><span class="pre">routee.powertrain.io.archive</span></code>). Persist via <code class="docutils literal notranslate"><span class="pre">Model.to_file</span></code> /
 <code class="docutils literal notranslate"><span class="pre">Model.from_file</span></code>, never by writing these bytes directly.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="routee.powertrain.estimators.estimator_interface.Estimator.uses_pickle">
+<span class="sig-name descname"><span class="pre">uses_pickle</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#routee.powertrain.estimators.estimator_interface.Estimator.uses_pickle" title="Link to this definition">#</a></dt>
+<dd><p>True if <a class="reference internal" href="#routee.powertrain.estimators.estimator_interface.Estimator.from_bytes" title="routee.powertrain.estimators.estimator_interface.Estimator.from_bytes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_bytes()</span></code></a> unpickles its input. Unpickling runs arbitrary
+code, so the loaders refuse such estimators unless the caller passes
+<code class="docutils literal notranslate"><span class="pre">allow_pickle=True</span></code>.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1998,7 +2024,13 @@ digest — is enforced exclusively at the <code class="docutils literal notransl
 <dl class="py method">
 <dt class="sig sig-object py" id="routee.powertrain.estimators.ngboost_estimator.NGBoostEstimator.from_bytes">
 <em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_bytes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#routee.powertrain.estimators.ngboost_estimator.NGBoostEstimator" title="routee.powertrain.estimators.ngboost_estimator.NGBoostEstimator"><span class="pre">NGBoostEstimator</span></a></span></span><a class="reference internal" href="_modules/routee/powertrain/estimators/ngboost_estimator.html#NGBoostEstimator.from_bytes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#routee.powertrain.estimators.ngboost_estimator.NGBoostEstimator.from_bytes" title="Link to this definition">#</a></dt>
-<dd><p>Deserialize an estimator from raw bytes.</p>
+<dd><p>Deserialize an NGBoost model from joblib bytes.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This unpickles <code class="docutils literal notranslate"><span class="pre">data</span></code>, which can run arbitrary code. Only call it
+on bytes from a source you trust. The model loaders guard this call
+with <code class="docutils literal notranslate"><span class="pre">allow_pickle</span></code>.</p>
+</div>
 </dd></dl>
 
 <dl class="py method">
@@ -2036,6 +2068,14 @@ pairing — along with the required input/output contract and the instance
 digest — is enforced exclusively at the <code class="docutils literal notranslate"><span class="pre">Model</span></code> save/load choke points
 (see <code class="docutils literal notranslate"><span class="pre">routee.powertrain.io.archive</span></code>). Persist via <code class="docutils literal notranslate"><span class="pre">Model.to_file</span></code> /
 <code class="docutils literal notranslate"><span class="pre">Model.from_file</span></code>, never by writing these bytes directly.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="routee.powertrain.estimators.ngboost_estimator.NGBoostEstimator.uses_pickle">
+<span class="sig-name descname"><span class="pre">uses_pickle</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></em><a class="headerlink" href="#routee.powertrain.estimators.ngboost_estimator.NGBoostEstimator.uses_pickle" title="Link to this definition">#</a></dt>
+<dd><p>True if <a class="reference internal" href="#routee.powertrain.estimators.ngboost_estimator.NGBoostEstimator.from_bytes" title="routee.powertrain.estimators.ngboost_estimator.NGBoostEstimator.from_bytes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_bytes()</span></code></a> unpickles its input. Unpickling runs arbitrary
+code, so the loaders refuse such estimators unless the caller passes
+<code class="docutils literal notranslate"><span class="pre">allow_pickle=True</span></code>.</p>
 </dd></dl>
 
 </dd></dl>
@@ -2453,6 +2493,7 @@ n_samples must be an integer and lower/upper are floats.</p></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#routee.powertrain.estimators.estimator_interface.Estimator.output_column_specs"><code class="docutils literal notranslate"><span class="pre">Estimator.output_column_specs()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#routee.powertrain.estimators.estimator_interface.Estimator.predict"><code class="docutils literal notranslate"><span class="pre">Estimator.predict()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#routee.powertrain.estimators.estimator_interface.Estimator.to_bytes"><code class="docutils literal notranslate"><span class="pre">Estimator.to_bytes()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#routee.powertrain.estimators.estimator_interface.Estimator.uses_pickle"><code class="docutils literal notranslate"><span class="pre">Estimator.uses_pickle</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#routee.powertrain.estimators.estimator_interface.InputSpec"><code class="docutils literal notranslate"><span class="pre">InputSpec</span></code></a><ul class="nav section-nav flex-column">
@@ -2479,6 +2520,7 @@ n_samples must be an integer and lower/upper are floats.</p></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#routee.powertrain.estimators.ngboost_estimator.NGBoostEstimator.output_column_specs"><code class="docutils literal notranslate"><span class="pre">NGBoostEstimator.output_column_specs()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#routee.powertrain.estimators.ngboost_estimator.NGBoostEstimator.predict"><code class="docutils literal notranslate"><span class="pre">NGBoostEstimator.predict()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#routee.powertrain.estimators.ngboost_estimator.NGBoostEstimator.to_bytes"><code class="docutils literal notranslate"><span class="pre">NGBoostEstimator.to_bytes()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#routee.powertrain.estimators.ngboost_estimator.NGBoostEstimator.uses_pickle"><code class="docutils literal notranslate"><span class="pre">NGBoostEstimator.uses_pickle</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#routee.powertrain.trainers.trainer.Trainer"><code class="docutils literal notranslate"><span class="pre">Trainer</span></code></a><ul class="nav section-nav flex-column">
