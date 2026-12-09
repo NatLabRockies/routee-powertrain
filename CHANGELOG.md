@@ -39,9 +39,11 @@ and load as before. See the Security section below.
   See [Physical Bounds](docs/physical_bounds.md). No published model needs to be republished.
 - The bundled models are now the 2022 Toyota RAV4 XLE (`toyota/rav4_xle_ice/2022/rf_fe510e40`)
   and the 2023 Polestar 2 (`polestar/2_bev/2023/rf_base_fe510e40`). Both carry `mass_lbs`, so the
-  mass-dependent physics checks and the output guardrail apply to them. The 2016 Toyota Camry and
-  2017 Chevrolet Bolt models are no longer bundled. Load them from the default HuggingFace registry
-  instead. This matters only if you used `ROUTEE_REGISTRY_BACKEND=local` with the bundled root.
+  mass-dependent physics checks and the output guardrail apply to them. The previously bundled
+  `toyota/camry_ice/2016/rf_c3326385` and `chevrolet/bolt_bev/2017/rf_c3326385` models are removed.
+  The same vehicles are in the default HuggingFace registry under other ids, for example
+  `toyota/camry_ice/2016/rf_base_fe510e40` and `chevrolet/bolt_bev/2017/rf_base_fe510e40`. This
+  matters only if you used `ROUTEE_REGISTRY_BACKEND=local` with the bundled root.
 
 ### Added
 
