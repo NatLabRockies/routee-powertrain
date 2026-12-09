@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 ## [2.1.0]
 
+```{warning}
+NGBoost models no longer load by default. Their binary is a pickle, and loading a pickle can run
+arbitrary code. Pass `allow_pickle=True` (or `--allow-pickle` on the command line) to load one from
+a source you trust. This affects 16 models in the published library; all other models are ONNX
+and load as before. See the Security section below.
+```
+
 ### Security
 
 - Loading a model whose estimator binary is a pickle (`NGBoostEstimator`) now raises unless the
@@ -30,9 +37,22 @@ All notable changes to this project are documented here.
   vehicle mass, a speed feature and a distance in miles; otherwise the prediction passes through
   unchanged. Raw output remains available as `model.estimator.predict(df, model.metadata.config)`.
   See [Physical Bounds](docs/physical_bounds.md). No published model needs to be republished.
+- The bundled models are now the 2022 Toyota RAV4 XLE (`toyota/rav4_xle_ice/2022/rf_fe510e40`)
+  and the 2023 Polestar 2 (`polestar/2_bev/2023/rf_base_fe510e40`). Both carry `mass_lbs`, so the
+  mass-dependent physics checks and the output guardrail apply to them. The 2016 Toyota Camry and
+  2017 Chevrolet Bolt models are no longer bundled. Load them from the default HuggingFace registry
+  instead. This matters only if you used `ROUTEE_REGISTRY_BACKEND=local` with the bundled root.
 
 ### Added
 
+- `routee-powertrain validate-physics <model...>` (or `--all` with optional filters) checks models
+  against physical law with a synthetic link sweep, so no ground-truth data is necessary. It
+  reports the round-trip convexity, monotonicity in grade, non-negative fuel, climb floor and
+  absolute-bound checks, plus diagnostics such as implied drivetrain and regeneration efficiency
+  and flat-ground economy. `--json` and `--csv` write the reports, and `--fail-on-violation` makes
+  the command exit non-zero. The same checks are available in Python as `pt.check_model(model)`
+  and `pt.check_physics(...)`, which return a `pt.PhysicsReport`; `pt.PhysicsAssumptions` holds
+  the physical constants they use.
 - `contract.output_guardrail` in `metadata.json`: `"envelope"` (the default, and what metadata
   without the field loads as) or `"none"` for estimators that are bounded by construction. Outside
   the model digest.
