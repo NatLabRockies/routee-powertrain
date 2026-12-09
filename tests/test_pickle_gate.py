@@ -18,7 +18,11 @@ from unittest import TestCase
 import routee.powertrain as pt
 from routee.powertrain.core.digest import compute_model_digest
 from routee.powertrain.core.metadata import Metadata
+from routee.powertrain.estimators.ngboost_estimator import NGBoostEstimator
+from routee.powertrain.estimators.onnx import ONNXEstimator
 from routee.powertrain.io.archive import (
+    PICKLE_RISK_URL,
+    check_pickle_allowed,
     load_archive,
     load_archive_bytes,
     load_model_directory,
@@ -147,6 +151,17 @@ class TestPickleGate(TestCase):
         self._assert_refused(
             lambda: convert_legacy_json(json_path, self.out_path / "out", identity)
         )
+
+    def test_opt_in_logs_warning(self) -> None:
+        with self.assertLogs("routee.powertrain.io.archive", "WARNING") as logs:
+            check_pickle_allowed("NGBoostEstimator", NGBoostEstimator, True)
+        self.assertIn("allow_pickle=True", logs.output[0])
+        self.assertIn(PICKLE_RISK_URL, logs.output[0])
+
+    def test_no_warning_without_pickle(self) -> None:
+        with self.assertNoLogs("routee.powertrain.io.archive", "WARNING"):
+            check_pickle_allowed("ONNXEstimator", ONNXEstimator, False)
+            check_pickle_allowed("ONNXEstimator", ONNXEstimator, True)
 
     def test_onnx_needs_no_opt_in(self) -> None:
         model = LocalRegistry(BUNDLED_ROOT.parent).load(BUNDLED_ID)

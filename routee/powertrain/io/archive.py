@@ -23,6 +23,9 @@ if TYPE_CHECKING:
 
 METADATA_FILENAME = "metadata.json"
 
+#: Explains the risk of loading pickle-backed estimators.
+PICKLE_RISK_URL = "https://github.com/NatLabRockies/routee-powertrain/issues/75"
+
 _VERSION_DIR_RE = re.compile(r"^v(\d+)$")
 
 log = logging.getLogger(__name__)
@@ -158,14 +161,25 @@ def check_pickle_allowed(
     this: they are unkeyed hashes that travel inside the artifact, so whoever
     can write the binary can also rewrite them. The only safe default is to
     refuse to unpickle until the caller states that the source is trusted.
+    When the caller allows it, log a warning so the risk stays visible.
     """
-    if getattr(estimator_cls, "uses_pickle", False) and not allow_pickle:
+    if not getattr(estimator_cls, "uses_pickle", False):
+        return
+    if not allow_pickle:
         raise ValueError(
             f"Refusing to load a '{estimator_type}' estimator: its binary is a "
             "pickle, and loading a pickle can run arbitrary code. If you trust "
             "the source of this model, load it again with allow_pickle=True "
-            "(or --allow-pickle on the command line)."
+            "(or --allow-pickle on the command line). "
+            f"See {PICKLE_RISK_URL}"
         )
+    log.warning(
+        "Loading a '%s' estimator with allow_pickle=True. Its binary is a "
+        "pickle, and loading a pickle can run arbitrary code. Only load models "
+        "from a source you trust. See %s",
+        estimator_type,
+        PICKLE_RISK_URL,
+    )
 
 
 def _verify_digest(metadata: Metadata, model_bytes: bytes) -> None:

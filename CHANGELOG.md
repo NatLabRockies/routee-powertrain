@@ -13,8 +13,10 @@ All notable changes to this project are documented here.
   can also recompute them. `allow_pickle` is a keyword argument of `load_model`,
   `Model.from_file`, each `ModelRegistry.load`, the `io.archive` loaders, and
   `convert_legacy_model`/`convert_legacy_json`. The `validate-physics` and `convert-v1` commands
-  accept `--allow-pickle`. ONNX models are not affected. To load one of the NGBoost models in the
-  published library, pass `allow_pickle=True`.
+  accept `--allow-pickle`. Each load with `allow_pickle=True` logs a warning that states the risk
+  and links to [#75](https://github.com/NatLabRockies/routee-powertrain/issues/75). ONNX models are
+  not affected. To load one of the NGBoost models in the published library, pass
+  `allow_pickle=True`.
 
 ### Changed
 
