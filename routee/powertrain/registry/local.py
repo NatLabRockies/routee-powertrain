@@ -9,8 +9,8 @@ from routee.powertrain.io.archive import (
     read_directory_metadata,
     METADATA_FILENAME,
 )
+from routee.powertrain.core.composite import is_composite_entry
 from routee.powertrain.core.metadata import SCHEMA_VERSION_STRING
-from routee.powertrain.core.phev import is_phev_entry
 from routee.powertrain.registry.entry import (
     model_infos_from_entries,
     parse_model_id_from_segments,
@@ -100,7 +100,7 @@ class LocalRegistry(ModelRegistry):
             model_dir = meta_path.parent
             try:
                 model_id = _parse_model_id_from_path(model_dir, schema_root)
-                if not is_phev_entry(read_directory_metadata(model_dir)):
+                if not is_composite_entry(read_directory_metadata(model_dir)):
                     results.append(model_id)
             except Exception:
                 continue

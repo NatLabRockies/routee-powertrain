@@ -131,16 +131,6 @@ class ModelConfig(BaseModel):
             )
         return data
 
-    @field_validator("powertrain_type", mode="after")
-    @classmethod
-    def _one_phev_mode(cls, v: PowertrainType) -> PowertrainType:
-        if v == PowertrainType.PHEV:
-            raise ValueError(
-                "a model covers one operating mode of a PHEV; use the powertrain "
-                "type 'PHEV_EV_MODE' or 'PHEV_HEV_MODE'"
-            )
-        return v
-
     @field_validator("make", "model", mode="after")
     @classmethod
     def _lowercase(cls, v: str) -> str:

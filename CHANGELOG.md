@@ -6,15 +6,15 @@ All notable changes to this project are documented here.
 
 ### Added
 
-- Each plug-in hybrid in the library now has an entry for the whole vehicle, such as
-  `chevrolet/volt_phev/2016/rf_c3326385`. It points to the vehicle's charge-depleting and
-  charge-sustaining models and fixes the version of each, so routee-compass can find both from one
-  key. The models themselves have not changed.
-- `ModelInfo.phev_key` gives that key in search results. `load_model` still loads one mode at a
-  time; if you pass it the key of a whole plug-in hybrid, the error names the two models to load.
-- `save_phev_to_registry` adds the entry for your own plug-in hybrid.
-- `PowertrainType.PHEV`, used only by these entries. Train each mode with `PHEV_EV_MODE` or
-  `PHEV_HEV_MODE`, as before.
+- Composite entries: one library key for a vehicle that needs a separate model for each state it can
+  be in. Each plug-in hybrid now has one, such as `chevrolet/volt_phev/2016/rf_c3326385`. It points
+  to the charge-depleting and charge-sustaining models and fixes the version of each, so
+  routee-compass can find both from one key. The models themselves have not changed.
+- `ModelInfo.composite_key` gives that key in search results. `load_model` still loads one model at a
+  time; if you pass it the key of a composite entry, the error names the models to load.
+- `save_composite_to_registry` adds the entry for your own plug-in hybrid.
+- `PowertrainType.PHEV`, for a whole plug-in hybrid. Keep using `PHEV_EV_MODE` or `PHEV_HEV_MODE` for
+  a model that covers one operating mode.
 
 ### Removed
 

@@ -12,8 +12,8 @@ class PowertrainType(Enum):
     PHEV_EV_MODE = 4
     PHEV_HEV_MODE = 5
     HEAVY_DUTY = 6
-    #: A whole plug-in hybrid. Only PHEV library entries use it; each model
-    #: covers one operating mode and uses ``PHEV_EV_MODE`` or ``PHEV_HEV_MODE``.
+    #: A whole plug-in hybrid. Use ``PHEV_EV_MODE`` or ``PHEV_HEV_MODE`` for a
+    #: model that covers one operating mode.
     PHEV = 7
 
     @classmethod

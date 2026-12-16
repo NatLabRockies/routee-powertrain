@@ -16,10 +16,10 @@ Python API Docs
 .. automodule:: routee.powertrain.core.metadata
     :members:
 
-.. automodule:: routee.powertrain.core.phev
+.. automodule:: routee.powertrain.core.composite
     :members:
 
-.. automodule:: routee.powertrain.io.phev
+.. automodule:: routee.powertrain.io.composite
     :members:
 
 .. automodule:: routee.powertrain.core.year

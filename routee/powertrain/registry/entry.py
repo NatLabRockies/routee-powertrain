@@ -4,7 +4,7 @@ import logging
 import re
 from typing import Iterable, List, Sequence
 
-from routee.powertrain.core.phev import PhevMetadata, is_phev_entry
+from routee.powertrain.core.composite import CompositeMetadata, is_composite_entry
 from routee.powertrain.core.year import parse_year
 from routee.powertrain.io.archive import METADATA_FILENAME
 from routee.powertrain.registry.model_id import ModelId, ModelInfo
@@ -144,8 +144,8 @@ def model_infos_from_entries(
     """
     Summarize the models of a registry from all of its entries.
 
-    PHEV entries have no estimator, so they are not returned. Each one instead
-    sets ``phev_key`` on the two models it points to.
+    Composite entries have no estimator, so they are not returned. Each one
+    instead sets ``composite_key`` on the models it points to.
 
     Args:
         entries: the parsed ``metadata.json``, ModelId and backend-specific path
@@ -155,18 +155,18 @@ def model_infos_from_entries(
     Returns: one ModelInfo per model, in the order given
     """
     infos: List[ModelInfo] = []
-    phev_keys: dict[str, str] = {}
+    composite_keys: dict[str, str] = {}
     for metadata_dict, model_id, path in entries:
         try:
-            if is_phev_entry(metadata_dict):
-                phev = PhevMetadata.model_validate(metadata_dict)
-                for mode in (phev.modes.charge_depleting, phev.modes.charge_sustaining):
-                    phev_keys[mode.path] = phev.model_key
+            if is_composite_entry(metadata_dict):
+                entry = CompositeMetadata.model_validate(metadata_dict)
+                for reference in entry.composite.models.values():
+                    composite_keys[reference.path] = entry.model_key
             else:
                 infos.append(model_info_from_metadata(metadata_dict, model_id, path))
         except Exception:
             log.warning("Skipping unreadable registry entry: %s", path, exc_info=True)
 
     for info in infos:
-        info.phev_key = phev_keys.get(info.model_id.to_path())
+        info.composite_key = composite_keys.get(info.model_id.to_path())
     return infos

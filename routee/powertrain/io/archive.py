@@ -11,15 +11,15 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Optional, Union
 
 from routee.powertrain.__about__ import MIGRATION_GUIDE_URL
+from routee.powertrain.core.composite import (
+    CompositeMetadata,
+    composite_load_message,
+    is_composite_entry,
+)
 from routee.powertrain.core.metadata import (
     SCHEMA_VERSION,
     SCHEMA_VERSION_STRING,
     Metadata,
-)
-from routee.powertrain.core.phev import (
-    PhevMetadata,
-    is_phev_entry,
-    phev_load_message,
 )
 
 if TYPE_CHECKING:
@@ -48,10 +48,10 @@ def _estimator_section(metadata_dict: dict) -> dict:
     The estimator descriptor (``estimator_type``, ``model_file``, …) is grouped
     under an ``estimator`` key in the schema-v2 layout.
     """
-    if is_phev_entry(metadata_dict):
-        entry = PhevMetadata.model_validate(metadata_dict)
-        modes = (entry.modes.charge_depleting, entry.modes.charge_sustaining)
-        raise ValueError(phev_load_message(entry.model_key, [m.path for m in modes]))
+    if is_composite_entry(metadata_dict):
+        entry = CompositeMetadata.model_validate(metadata_dict)
+        paths = [m.path for m in entry.composite.models.values()]
+        raise ValueError(composite_load_message(entry.model_key, paths))
     section = metadata_dict.get("estimator")
     if not isinstance(section, dict):
         raise ValueError("Archive metadata must contain an 'estimator' section")
