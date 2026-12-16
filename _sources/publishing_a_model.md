@@ -18,7 +18,7 @@ Every model in the registry lives in a five-segment path:
 ```
 
 The bundled example at
-`routee/powertrain/resources/bundled_registry/v2/toyota/rav4_xle_ice/2022/rf_fe510e40/v1/`
+`routee/powertrain/resources/bundled_registry/v2/toyota/camry_ice/2016/rf_c3326385/v1/`
 is a concrete reference for what the on-disk layout looks like.
 
 ## The derived `vehicle_slug`
@@ -105,10 +105,10 @@ config = pt.ModelConfig(
     vehicle_description="2024 Test Sedan",
     powertrain_type=pt.PowertrainType.ICE,
     feature_set=pt.FeatureSet(features=[
-        pt.DataColumn(name="speed_mph", units="mph"),
-        pt.DataColumn(name="grade_dec", units="decimal"),
+        pt.DataColumn(name="speed_mph", units="mph", type="speed"),
+        pt.DataColumn(name="grade_dec", units="decimal", type="grade"),
     ]),
-    distance=pt.DataColumn(name="miles", units="miles"),
+    distance=pt.DataColumn(name="miles", units="miles", type="distance"),
     target=pt.TargetSet(targets=[
         pt.DataColumn(name="gallons_fastsim", units="gallons_gasoline"),
     ]),
@@ -124,6 +124,15 @@ model_id = model.save_to_registry(registry_root="./my_local_registry")
 print(model_id)      # test/sedan_ice/2024/rf_aaa9554f/v1
 print(model.key)     # test/sedan_ice/2024/rf_aaa9554f  (version-less identity)
 ```
+
+Set each feature's `type` to the quantity it carries: `speed`, `grade`, `distance`, `time`,
+`temperature`, `mass`, `turn_angle`, or `custom` for anything else. Names are free-form, so this is
+how a routing engine such as routee-compass can tell which quantity to supply. The type says nothing
+about units, which stay in `units`.
+
+For a BEV or PHEV, also set `usable_battery_capacity_kwh`: the energy between the highest and lowest
+allowed state of charge, not the total pack size. For a FASTSim vehicle that is
+`energy_capacity_joules / 3.6e6 * (max_soc - min_soc)`.
 
 This creates `./my_local_registry/v2/test/sedan_ice/2024/rf_aaa9554f/v1/` with
 `metadata.json` and `model.onnx` inside. If that exact version already has
@@ -193,6 +202,7 @@ trainer:
 | `vehicle.engine / drivetrain / trim`                        | From `ModelConfig` (optional) — descriptive, filterable    |
 | `vehicle.vehicle_description`                               | From `ModelConfig`                                         |
 | `vehicle.mass_lbs / fuel_type`                              | From `ModelConfig` (optional)                              |
+| `vehicle.usable_battery_capacity_kwh`                       | From `ModelConfig` (optional) — BEV and PHEV only          |
 | `contract.feature_set / target / distance`                  | From `ModelConfig`                                         |
 | `contract.predict_method`                                   | From `ModelConfig`                                         |
 | `contract.output_guardrail`                                 | From `ModelConfig` (default `"envelope"`)                  |

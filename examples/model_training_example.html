@@ -520,8 +520,8 @@ We define a single <code class="docutils literal notranslate"><span class="pre">
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feature_set</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="n">pt</span><span class="o">.</span><span class="n">DataColumn</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"speed_mph"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"mph"</span><span class="p">),</span>
-    <span class="n">pt</span><span class="o">.</span><span class="n">DataColumn</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"grade_dec"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"decimal"</span><span class="p">),</span>
+    <span class="n">pt</span><span class="o">.</span><span class="n">DataColumn</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"speed_mph"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"mph"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"speed"</span><span class="p">),</span>
+    <span class="n">pt</span><span class="o">.</span><span class="n">DataColumn</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"grade_dec"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"decimal"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"grade"</span><span class="p">),</span>
 <span class="p">]</span>
 <span class="n">features</span> <span class="o">=</span> <span class="n">feature_set</span>
 </pre></div>
@@ -531,7 +531,7 @@ We define a single <code class="docutils literal notranslate"><span class="pre">
 <p>Note that we didn't include the distance column in the feature set. RouteE Powertrain always requires distance information, so we provide a separate designation for it in the training configuration. Let's define our distance column:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">distance</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">DataColumn</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"miles"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"miles"</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">distance</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">DataColumn</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"miles"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"miles"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"distance"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -640,7 +640,7 @@ In our case we'll use &quot;rate&quot; since our training data is very sparse.</
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Provenance(source=FastSimSource(method=&lt;TrainingMethod.FASTSIM_SIMULATION: 'fastsim_simulation'&gt;, fastsim_vehicle_id='v1/fastsim-3/conv/toyota/camry-4cyl-2wd/2016/base/r1', fastsim_vehicles_ref='v1.2.0', fastsim_version='3.1.0', pipeline_version='0.4.1', pipeline_run_id='local-run', pipeline_repo_ref=None, dataset_run_ids=['ptd-2026-07-14-001', 'ptd-2026-07-14-002'], data_sources=['wm1'], notes=None), training=TrainingConfig(test_size=0.2, validation_size=None, random_seed=42, trip_column='trip_id', trained_date='2026-12-09'))
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Provenance(source=FastSimSource(method=&lt;TrainingMethod.FASTSIM_SIMULATION: 'fastsim_simulation'&gt;, fastsim_vehicle_id='v1/fastsim-3/conv/toyota/camry-4cyl-2wd/2016/base/r1', fastsim_vehicles_ref='v1.2.0', fastsim_version='3.1.0', pipeline_version='0.4.1', pipeline_run_id='local-run', pipeline_repo_ref=None, dataset_run_ids=['ptd-2026-07-14-001', 'ptd-2026-07-14-002'], data_sources=['wm1'], notes=None), training=TrainingConfig(test_size=0.2, validation_size=None, random_seed=42, trip_column='trip_id', trained_date='2026-12-16'))
 </pre></div>
 </div>
 </div>

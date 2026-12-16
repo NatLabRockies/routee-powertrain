@@ -438,7 +438,7 @@ For example, when a vehicle starts a trip in cold weather and has been sitting o
 </ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tesla</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="s2">"tesla/model_3_bev/2022/rf_base_fe510e40/v1"</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tesla</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="s2">"tesla/model_3_bev/2022/rf_c3326385/v1"</span><span class="p">)</span>
 <span class="n">tesla_with_temp_steady</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span>
     <span class="s2">"tesla/model_3_bev/2022/rf_steady_thermal_ab1db342/v1"</span>
 <span class="p">)</span>
@@ -496,12 +496,7 @@ For example, when a vehicle starts a trip in cold weather and has been sitting o
 <p>Predict energy consumption using the different models and ambient temperatures. Each model uses its own configured feature set, so we just need to make sure the input DataFrame contains the columns the model expects.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># The base configs label grade and distance differently from the thermal</span>
-<span class="c1"># configs, and emit "electric_kwh" rather than "kwh".</span>
-<span class="n">sample_route_base</span> <span class="o">=</span> <span class="n">sample_route</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
-    <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"grade_percent"</span><span class="p">:</span> <span class="s2">"grade_pct"</span><span class="p">,</span> <span class="s2">"distance"</span><span class="p">:</span> <span class="s2">"distance_mi"</span><span class="p">}</span>
-<span class="p">)</span>
-<span class="n">energy</span> <span class="o">=</span> <span class="n">tesla</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">sample_route_base</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"electric_kwh"</span><span class="p">:</span> <span class="s2">"kwh"</span><span class="p">})</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">energy</span> <span class="o">=</span> <span class="n">tesla</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">sample_route</span><span class="p">)</span>
 <span class="n">energy_with_temp_72F</span> <span class="o">=</span> <span class="n">tesla_with_temp_steady</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">sample_route_72F</span><span class="p">)</span>
 <span class="n">energy_with_temp_32F_transient</span> <span class="o">=</span> <span class="n">tesla_with_temp_transient</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span>
     <span class="n">sample_route_32F_transient</span>
@@ -510,16 +505,6 @@ For example, when a vehicle starts a trip in cold weather and has been sitting o
 <span class="n">energy_with_temp_32F</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span>
     <span class="p">[</span><span class="n">energy_with_temp_32F_transient</span><span class="p">,</span> <span class="n">energy_with_temp_32F_steady</span><span class="p">]</span>
 <span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2022_Tesla_Model_3_RWD_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2022_Tesla_Model_3_RWD_0F_110F_transient trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2022_Tesla_Model_3_RWD_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
 </pre></div>
 </div>
 </div>
@@ -552,10 +537,10 @@ For example, when a vehicle starts a trip in cold weather and has been sitting o
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x72c527f6ad40&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x7f1565f5f400&gt;
 </pre></div>
 </div>
-<img alt="../_images/6607e231b5fd4c298530a7b1f157e4794a3ce2b5329ced5bc20f17ec997262ef.png" src="../_images/6607e231b5fd4c298530a7b1f157e4794a3ce2b5329ced5bc20f17ec997262ef.png" />
+<img alt="../_images/122dea0f3d233d88ac6754c111f6f10d0f977d8dfd0c65268bf35ca7142426ae.png" src="../_images/122dea0f3d233d88ac6754c111f6f10d0f977d8dfd0c65268bf35ca7142426ae.png" />
 </div>
 </div>
 <p>Notice how the energy consumption for the 32°F route is higher than the other two scenarios, reflecting the increased energy demand in colder temperatures.</p>
@@ -630,50 +615,6 @@ We'll use steady-state models for this comparison.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2022_Tesla_Model_3_RWD_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2016_Nissan_Leaf_30_kWh_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2020_Chevrolet_Bolt_EV_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2022_Tesla_Model_3_RWD_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2016_Nissan_Leaf_30_kWh_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2020_Chevrolet_Bolt_EV_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2022_Tesla_Model_3_RWD_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2016_Nissan_Leaf_30_kWh_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2020_Chevrolet_Bolt_EV_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2022_Tesla_Model_3_RWD_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2016_Nissan_Leaf_30_kWh_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2020_Chevrolet_Bolt_EV_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2022_Tesla_Model_3_RWD_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2016_Nissan_Leaf_30_kWh_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2020_Chevrolet_Bolt_EV_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2022_Tesla_Model_3_RWD_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2016_Nissan_Leaf_30_kWh_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2020_Chevrolet_Bolt_EV_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2022_Tesla_Model_3_RWD_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2016_Nissan_Leaf_30_kWh_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/routee/powertrain/validation/physics.py:1088: UserWarning: '2020_Chevrolet_Bolt_EV_0F_110F_steady trained July 2025' has no vehicle mass (mass_lbs), so its physical energy bounds cannot be computed and the output guardrail will not be applied to its predictions. Set mass_lbs on the model config to enable the guardrail. 
-  warnings.warn(
-</pre></div>
-</div>
 <img alt="../_images/de7fc06bc080fcd3a926f5553dec38e187caf128bb9c9f795b440b9c493312b5.png" src="../_images/de7fc06bc080fcd3a926f5553dec38e187caf128bb9c9f795b440b9c493312b5.png" />
 </div>
 </div>

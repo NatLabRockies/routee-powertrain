@@ -437,7 +437,7 @@ back through <code class="docutils literal notranslate"><span class="pre">pt.loa
 </pre></div>
 </div>
 <p>The bundled example at
-<code class="docutils literal notranslate"><span class="pre">routee/powertrain/resources/bundled_registry/v2/toyota/rav4_xle_ice/2022/rf_fe510e40/v1/</span></code>
+<code class="docutils literal notranslate"><span class="pre">routee/powertrain/resources/bundled_registry/v2/toyota/camry_ice/2016/rf_c3326385/v1/</span></code>
 is a concrete reference for what the on-disk layout looks like.</p>
 </section>
 <section id="the-derived-vehicle-slug">
@@ -516,10 +516,10 @@ sure those fields on your <code class="docutils literal notranslate"><span class
     <span class="n">vehicle_description</span><span class="o">=</span><span class="s2">"2024 Test Sedan"</span><span class="p">,</span>
     <span class="n">powertrain_type</span><span class="o">=</span><span class="n">pt</span><span class="o">.</span><span class="n">PowertrainType</span><span class="o">.</span><span class="n">ICE</span><span class="p">,</span>
     <span class="n">feature_set</span><span class="o">=</span><span class="n">pt</span><span class="o">.</span><span class="n">FeatureSet</span><span class="p">(</span><span class="n">features</span><span class="o">=</span><span class="p">[</span>
-        <span class="n">pt</span><span class="o">.</span><span class="n">DataColumn</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"speed_mph"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"mph"</span><span class="p">),</span>
-        <span class="n">pt</span><span class="o">.</span><span class="n">DataColumn</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"grade_dec"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"decimal"</span><span class="p">),</span>
+        <span class="n">pt</span><span class="o">.</span><span class="n">DataColumn</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"speed_mph"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"mph"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"speed"</span><span class="p">),</span>
+        <span class="n">pt</span><span class="o">.</span><span class="n">DataColumn</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"grade_dec"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"decimal"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"grade"</span><span class="p">),</span>
     <span class="p">]),</span>
-    <span class="n">distance</span><span class="o">=</span><span class="n">pt</span><span class="o">.</span><span class="n">DataColumn</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"miles"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"miles"</span><span class="p">),</span>
+    <span class="n">distance</span><span class="o">=</span><span class="n">pt</span><span class="o">.</span><span class="n">DataColumn</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"miles"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"miles"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"distance"</span><span class="p">),</span>
     <span class="n">target</span><span class="o">=</span><span class="n">pt</span><span class="o">.</span><span class="n">TargetSet</span><span class="p">(</span><span class="n">targets</span><span class="o">=</span><span class="p">[</span>
         <span class="n">pt</span><span class="o">.</span><span class="n">DataColumn</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"gallons_fastsim"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"gallons_gasoline"</span><span class="p">),</span>
     <span class="p">]),</span>
@@ -536,6 +536,13 @@ sure those fields on your <code class="docutils literal notranslate"><span class
 <span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">key</span><span class="p">)</span>     <span class="c1"># test/sedan_ice/2024/rf_aaa9554f  (version-less identity)</span>
 </pre></div>
 </div>
+<p>Set each feature's <code class="docutils literal notranslate"><span class="pre">type</span></code> to the quantity it carries: <code class="docutils literal notranslate"><span class="pre">speed</span></code>, <code class="docutils literal notranslate"><span class="pre">grade</span></code>, <code class="docutils literal notranslate"><span class="pre">distance</span></code>, <code class="docutils literal notranslate"><span class="pre">time</span></code>,
+<code class="docutils literal notranslate"><span class="pre">temperature</span></code>, <code class="docutils literal notranslate"><span class="pre">mass</span></code>, <code class="docutils literal notranslate"><span class="pre">turn_angle</span></code>, or <code class="docutils literal notranslate"><span class="pre">custom</span></code> for anything else. Names are free-form, so this is
+how a routing engine such as routee-compass can tell which quantity to supply. The type says nothing
+about units, which stay in <code class="docutils literal notranslate"><span class="pre">units</span></code>.</p>
+<p>For a BEV or PHEV, also set <code class="docutils literal notranslate"><span class="pre">usable_battery_capacity_kwh</span></code>: the energy between the highest and lowest
+allowed state of charge, not the total pack size. For a FASTSim vehicle that is
+<code class="docutils literal notranslate"><span class="pre">energy_capacity_joules</span> <span class="pre">/</span> <span class="pre">3.6e6</span> <span class="pre">*</span> <span class="pre">(max_soc</span> <span class="pre">-</span> <span class="pre">min_soc)</span></code>.</p>
 <p>This creates <code class="docutils literal notranslate"><span class="pre">./my_local_registry/v2/test/sedan_ice/2024/rf_aaa9554f/v1/</span></code> with
 <code class="docutils literal notranslate"><span class="pre">metadata.json</span></code> and <code class="docutils literal notranslate"><span class="pre">model.onnx</span></code> inside. If that exact version already has
 files, the call raises <code class="docutils literal notranslate"><span class="pre">FileExistsError</span></code> — omit <code class="docutils literal notranslate"><span class="pre">version</span></code> to auto-increment, or
@@ -627,22 +634,25 @@ trainer:</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vehicle.mass_lbs</span> <span class="pre">/</span> <span class="pre">fuel_type</span></code></p></td>
 <td><p>From <code class="docutils literal notranslate"><span class="pre">ModelConfig</span></code> (optional)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">contract.feature_set</span> <span class="pre">/</span> <span class="pre">target</span> <span class="pre">/</span> <span class="pre">distance</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vehicle.usable_battery_capacity_kwh</span></code></p></td>
+<td><p>From <code class="docutils literal notranslate"><span class="pre">ModelConfig</span></code> (optional) — BEV and PHEV only</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">contract.feature_set</span> <span class="pre">/</span> <span class="pre">target</span> <span class="pre">/</span> <span class="pre">distance</span></code></p></td>
 <td><p>From <code class="docutils literal notranslate"><span class="pre">ModelConfig</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">contract.predict_method</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">contract.predict_method</span></code></p></td>
 <td><p>From <code class="docutils literal notranslate"><span class="pre">ModelConfig</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">contract.output_guardrail</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">contract.output_guardrail</span></code></p></td>
 <td><p>From <code class="docutils literal notranslate"><span class="pre">ModelConfig</span></code> (default <code class="docutils literal notranslate"><span class="pre">&quot;envelope&quot;</span></code>)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">provenance.source</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">provenance.source</span></code></p></td>
 <td><p>From <code class="docutils literal notranslate"><span class="pre">ModelConfig.training_source</span></code> (optional)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">provenance.training.test_size</span> <span class="pre">/</span> <span class="pre">random_seed</span> <span class="pre">/</span> <span class="pre">trip_column</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">provenance.training.test_size</span> <span class="pre">/</span> <span class="pre">random_seed</span> <span class="pre">/</span> <span class="pre">trip_column</span></code></p></td>
 <td><p>From <code class="docutils literal notranslate"><span class="pre">ModelConfig</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">provenance.training.trained_date</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">provenance.training.trained_date</span></code></p></td>
 <td><p>Stamped by <code class="docutils literal notranslate"><span class="pre">Trainer.train()</span></code></p></td>
 </tr>
 </tbody>

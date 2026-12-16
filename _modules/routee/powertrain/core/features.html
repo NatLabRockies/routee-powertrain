@@ -355,7 +355,7 @@ document.write(`
   <h1>Source code for routee.powertrain.core.features</h1><div class="highlight"><pre>
 <span></span><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Optional</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">BaseModel</span><span class="p">,</span>
@@ -365,6 +365,21 @@ document.write(`
     <span class="n">model_serializer</span><span class="p">,</span>
     <span class="n">model_validator</span><span class="p">,</span>
 <span class="p">)</span>
+
+
+<span class="c1">#: The physical quantity a column carries. Column names are free-form, so a</span>
+<span class="c1">#: consumer such as routee-compass reads this to know which quantity to supply.</span>
+<span class="c1">#: ``custom`` marks a quantity with no tag of its own.</span>
+<span class="n">FeatureType</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
+    <span class="s2">"speed"</span><span class="p">,</span>
+    <span class="s2">"grade"</span><span class="p">,</span>
+    <span class="s2">"distance"</span><span class="p">,</span>
+    <span class="s2">"time"</span><span class="p">,</span>
+    <span class="s2">"temperature"</span><span class="p">,</span>
+    <span class="s2">"mass"</span><span class="p">,</span>
+    <span class="s2">"turn_angle"</span><span class="p">,</span>
+    <span class="s2">"custom"</span><span class="p">,</span>
+<span class="p">]</span>
 
 
 <div class="viewcode-block" id="Constraints">
@@ -392,6 +407,10 @@ document.write(`
     <span class="n">units</span><span class="p">:</span> <span class="nb">str</span>
 
     <span class="n">dtype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"float32"</span>
+
+    <span class="c1">#: See ``FeatureType``. ``None`` means untagged (targets, and models</span>
+    <span class="c1">#: published before 2.2.0). Not part of the model digest.</span>
+    <span class="nb">type</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">FeatureType</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="n">constraints</span><span class="p">:</span> <span class="n">Constraints</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">Constraints</span><span class="p">)</span>
 

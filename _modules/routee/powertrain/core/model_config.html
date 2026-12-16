@@ -357,7 +357,7 @@ document.write(`
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Optional</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">field_validator</span><span class="p">,</span> <span class="n">model_validator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">Field</span><span class="p">,</span> <span class="n">field_validator</span><span class="p">,</span> <span class="n">model_validator</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">routee.powertrain.core.features</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">DataColumn</span><span class="p">,</span>
@@ -457,6 +457,10 @@ document.write(`
     <span class="n">output_guardrail</span><span class="p">:</span> <span class="n">OutputGuardrail</span> <span class="o">=</span> <span class="s2">"envelope"</span>
 
     <span class="n">mass_lbs</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1">#: Energy the vehicle can draw between its highest and lowest allowed state</span>
+    <span class="c1">#: of charge, in kWh. Set it for BEVs and PHEVs. This is less than the</span>
+    <span class="c1">#: pack's total capacity.</span>
+    <span class="n">usable_battery_capacity_kwh</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">gt</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
     <span class="n">fuel_type</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">FuelTypeField</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">drivetrain</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">DrivetrainField</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
@@ -582,6 +586,10 @@ document.write(`
     <span class="n">variant</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="n">mass_lbs</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1">#: Energy the vehicle can draw between its highest and lowest allowed state</span>
+    <span class="c1">#: of charge, in kWh. Set it for BEVs and PHEVs. This is less than the</span>
+    <span class="c1">#: pack's total capacity.</span>
+    <span class="n">usable_battery_capacity_kwh</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">gt</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="n">fuel_type</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">FuelTypeField</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">drivetrain</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">DrivetrainField</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">engine</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
@@ -617,6 +625,7 @@ document.write(`
             <span class="n">year</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">year</span><span class="p">,</span>
             <span class="n">variant</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">variant</span><span class="p">,</span>
             <span class="n">mass_lbs</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">mass_lbs</span><span class="p">,</span>
+            <span class="n">usable_battery_capacity_kwh</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">usable_battery_capacity_kwh</span><span class="p">,</span>
             <span class="n">fuel_type</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">fuel_type</span><span class="p">,</span>
             <span class="n">drivetrain</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">drivetrain</span><span class="p">,</span>
             <span class="n">engine</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">engine</span><span class="p">,</span>
