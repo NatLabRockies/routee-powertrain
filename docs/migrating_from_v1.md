@@ -83,7 +83,7 @@ the closest match to what v1 usually selected.
 
 ```{note}
 From August to December 2026 the library held a different set of models, with slugs such as
-`rf_base_fe510e40` and `cnn_base_fe510e40`. They were withdrawn in 2.1.1: see
+`rf_base_fe510e40` and `cnn_base_fe510e40`. They were withdrawn in 2.2.0: see
 [Moving off the August 2026 models](#moving-off-the-august-2026-models).
 ```
 

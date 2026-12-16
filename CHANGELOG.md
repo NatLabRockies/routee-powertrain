@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## [2.1.1]
+## [2.2.0]
 
 ```{warning}
 The model library changed. The 414 models published in August 2026 (`rf_base_...` and
@@ -11,6 +11,17 @@ August model by id needs a new id and new column names; see
 [Moving off the August 2026 models](docs/migrating_from_v1.md#moving-off-the-august-2026-models).
 To keep using them, set `ROUTEE_HF_REVISION=2f40c45c37411b4e7c8b2400fccefddebd52fd7f`.
 ```
+
+### Added
+
+- `DataColumn.type` says which quantity a feature carries (`speed`, `grade`, `distance`, `time`,
+  `temperature`, `mass`, `turn_angle` or `custom`), so a consumer such as routee-compass need not
+  rely on its name ([#70](https://github.com/NatLabRockies/routee-powertrain/issues/70)).
+- `usable_battery_capacity_kwh` on `ModelConfig`, `Vehicle` and `ModelInfo`: the energy between a
+  BEV or PHEV's highest and lowest allowed state of charge.
+- Both are optional and neither is part of the model digest. Every feature in the library is now
+  tagged, and every BEV and PHEV has a capacity from its FASTSim vehicle file except the 2020
+  Chevrolet Bolt and the electric transit bus, which have no such file.
 
 ### Changed
 

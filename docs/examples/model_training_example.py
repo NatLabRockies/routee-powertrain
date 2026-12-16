@@ -41,14 +41,14 @@ First, we need to tell the trainer what features we want to use for the internal
 We define a single `FeatureSet` that describes all the features the model will be trained on. In this case, we'll use `speed_mph` and `grade_dec`.
 """
 feature_set = [
-    pt.DataColumn(name="speed_mph", units="mph"),
-    pt.DataColumn(name="grade_dec", units="decimal"),
+    pt.DataColumn(name="speed_mph", units="mph", type="speed"),
+    pt.DataColumn(name="grade_dec", units="decimal", type="grade"),
 ]
 features = feature_set
 """
 Note that we didn't include the distance column in the feature set. RouteE Powertrain always requires distance information, so we provide a separate designation for it in the training configuration. Let's define our distance column:
 """
-distance = pt.DataColumn(name="miles", units="miles")
+distance = pt.DataColumn(name="miles", units="miles", type="distance")
 """
 Now, we need to define our energy target which is gallons of gasoline simualted by Fastsim:
 """

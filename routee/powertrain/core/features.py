@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Dict, List, Optional
+from typing import Dict, List, Literal, Optional
 
 from pydantic import (
     BaseModel,
@@ -10,6 +10,21 @@ from pydantic import (
     model_serializer,
     model_validator,
 )
+
+
+#: The physical quantity a column carries. Column names are free-form, so a
+#: consumer such as routee-compass reads this to know which quantity to supply.
+#: ``custom`` marks a quantity with no tag of its own.
+FeatureType = Literal[
+    "speed",
+    "grade",
+    "distance",
+    "time",
+    "temperature",
+    "mass",
+    "turn_angle",
+    "custom",
+]
 
 
 class Constraints(BaseModel):
@@ -32,6 +47,10 @@ class DataColumn(BaseModel):
     units: str
 
     dtype: str = "float32"
+
+    #: See ``FeatureType``. ``None`` means untagged (targets, and models
+    #: published before 2.2.0). Not part of the model digest.
+    type: Optional[FeatureType] = None
 
     constraints: Constraints = Field(default_factory=Constraints)
 

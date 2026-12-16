@@ -7,6 +7,7 @@
     "year": 2016,
     "variant": null,
     "mass_lbs": 4174.82931028336,
+    "usable_battery_capacity_kwh": null,
     "fuel_type": "GASOLINE",
     "drivetrain": "FWD",
     "engine": "4cyl",
@@ -18,6 +19,7 @@
         "name": "speed_mph",
         "units": "mph",
         "dtype": "float32",
+        "type": "speed",
         "constraints": {
           "lower": 0.0,
           "upper": 120.0
@@ -27,6 +29,7 @@
         "name": "grade_percent",
         "units": "percent",
         "dtype": "float32",
+        "type": "grade",
         "constraints": {
           "lower": -20.0,
           "upper": 20.0
@@ -37,6 +40,7 @@
       "name": "distance",
       "units": "miles",
       "dtype": "float32",
+      "type": "distance",
       "constraints": {
         "lower": null,
         "upper": null
@@ -47,6 +51,7 @@
         "name": "gge",
         "units": "gallons gasoline",
         "dtype": "float32",
+        "type": null,
         "constraints": {
           "lower": null,
           "upper": null

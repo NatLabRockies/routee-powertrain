@@ -155,6 +155,7 @@ class Metadata(BaseModel):
             year=self.vehicle.year,
             variant=self.vehicle.variant,
             mass_lbs=self.vehicle.mass_lbs,
+            usable_battery_capacity_kwh=self.vehicle.usable_battery_capacity_kwh,
             fuel_type=self.vehicle.fuel_type,
             drivetrain=self.vehicle.drivetrain,
             engine=self.vehicle.engine,

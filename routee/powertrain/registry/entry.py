@@ -125,6 +125,7 @@ def model_info_from_metadata(
         vehicle_description=vehicle["vehicle_description"],
         path=path,
         mass_lbs=vehicle.get("mass_lbs"),
+        usable_battery_capacity_kwh=vehicle.get("usable_battery_capacity_kwh"),
         fuel_type=vehicle.get("fuel_type"),
         drivetrain=vehicle.get("drivetrain"),
         engine=vehicle.get("engine"),
