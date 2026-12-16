@@ -2,6 +2,46 @@
 
 All notable changes to this project are documented here.
 
+## [2.2.0]
+
+```{warning}
+The model library changed. The 414 models published in August 2026 (`rf_base_...` and
+`cnn_base_...`) were withdrawn, and the 201 models they replaced are back. Code that loads an
+August model by id needs a new id and new column names; see
+[Moving off the August 2026 models](docs/migrating_from_v1.md#moving-off-the-august-2026-models).
+To keep using them, set `ROUTEE_HF_REVISION=2f40c45c37411b4e7c8b2400fccefddebd52fd7f`.
+```
+
+### Added
+
+- `DataColumn.type` says which quantity a feature carries (`speed`, `grade`, `distance`, `time`,
+  `temperature`, `mass`, `turn_angle` or `custom`), so a consumer such as routee-compass need not
+  rely on its name ([#70](https://github.com/NatLabRockies/routee-powertrain/issues/70)).
+- `usable_battery_capacity_kwh` on `ModelConfig`, `Vehicle` and `ModelInfo`: the energy between a
+  BEV or PHEV's highest and lowest allowed state of charge.
+- Both are optional and neither is part of the model digest. Every feature in the library is now
+  tagged, and every BEV and PHEV has a capacity except the electric transit bus. 18 come from the
+  vehicle's FASTSim file. Eight use published figures because the FASTSim file has the wrong pack or
+  does not exist: BMW i3 REx, Chevrolet Bolt (2017 and 2020), Chevrolet Spark EV, Cupra Born, Ford
+  F-150 Lightning, Mini Cooper SE and Tesla Model 3.
+
+### Changed
+
+- The HuggingFace library again holds the models converted from v1. The August models were
+  withdrawn for two reasons:
+  - **Road grade.** At 65 mph the median gasoline random forest priced a 4% climb the same as flat road, and
+    the median hybrid 9% higher. The models converted from v1 price it about 1.9 and 2.1 times flat
+    road. The likely cause is a FASTSim bug that drops road grade after a vehicle misses its speed
+    trace ([fastsim#344](https://github.com/NatLabRockies/fastsim/pull/344)).
+  - **Long links.** The CNN models took link length as an input and were trained only on short links.
+    On 5 to 10 mile links most were wrong by a factor of five or more, or predicted negative energy.
+- The restored models now carry `vehicle.mass_lbs`, except the heavy-duty ones, so the output
+  guardrail applies to them. The temperature and transit models set `output_guardrail` to `"none"`,
+  because the ceiling does not cover cabin heating or bus duty, and so predict as before.
+- The bundled models are the 2016 Toyota Camry (`toyota/camry_ice/2016/rf_c3326385`) and the 2017
+  Chevrolet Bolt (`chevrolet/bolt_bev/2017/rf_c3326385`) again, replacing the 2022 Toyota RAV4 XLE
+  and 2023 Polestar 2.
+
 ## [2.1.0]
 
 ```{warning}

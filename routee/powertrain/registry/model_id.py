@@ -248,6 +248,7 @@ class ModelInfo(BaseModel):
     input_spec: Optional[dict] = None
     path: Optional[str] = None
     mass_lbs: Optional[float] = None
+    usable_battery_capacity_kwh: Optional[float] = None
     fuel_type: Optional[str] = None
     drivetrain: Optional[str] = None
     engine: Optional[str] = None
@@ -273,6 +274,7 @@ class ModelInfo(BaseModel):
             f"  features:       {self.feature_names}",
             f"  targets:        {self.target_names}",
             f"  mass_lbs:       {self.mass_lbs}",
+            f"  battery_kwh:    {self.usable_battery_capacity_kwh}",
             f"  fuel_type:      {self.fuel_type}",
             f"  drivetrain:     {self.drivetrain}",
             f"  engine:         {self.engine}",

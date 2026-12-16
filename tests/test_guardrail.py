@@ -255,14 +255,12 @@ class TestEnvelopeClamp(unittest.TestCase):
         model = mock_model()
         config = model.metadata.config
         self.assertEqual(config.output_guardrail, "envelope")
-        frame = pt.load_sample_route().rename(
-            columns={"grade_percent": "grade_pct", "distance": "distance_mi"}
-        )
+        frame = pt.load_sample_route()
         out = model.predict(frame)
-        _, ceiling = physical_bounds(frame, config)["fuel_gge"]
+        _, ceiling = physical_bounds(frame, config)["gge"]
         factor = config.real_world_adjustment_factor
-        self.assertTrue((out["fuel_gge"] >= 0.0).all())
-        self.assertTrue((out["fuel_gge"] <= ceiling * factor).all())
+        self.assertTrue((out["gge"] >= 0.0).all())
+        self.assertTrue((out["gge"] <= ceiling * factor).all())
         self.assertTrue(out.index.equals(frame.index))
 
 

@@ -32,7 +32,7 @@ from routee.powertrain.io.legacy import VehicleIdentity, convert_legacy_json
 from routee.powertrain.registry.local import LocalRegistry
 
 BUNDLED_ROOT = Path(pt.__file__).parent / "resources" / "bundled_registry" / "v2"
-BUNDLED_ID = "toyota/rav4_xle_ice/2022/rf_fe510e40/v1"
+BUNDLED_ID = "toyota/camry_ice/2016/rf_c3326385/v1"
 
 
 class _TouchOnUnpickle:

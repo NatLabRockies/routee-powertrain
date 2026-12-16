@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import List, Literal, Optional
 
-from pydantic import BaseModel, field_validator, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 from routee.powertrain.core.features import (
     DataColumn,
@@ -100,6 +100,10 @@ class ModelConfig(BaseModel):
     output_guardrail: OutputGuardrail = "envelope"
 
     mass_lbs: Optional[float] = None
+    #: Energy the vehicle can draw between its highest and lowest allowed state
+    #: of charge, in kWh. Set it for BEVs and PHEVs. This is less than the
+    #: pack's total capacity.
+    usable_battery_capacity_kwh: Optional[float] = Field(default=None, gt=0)
 
     fuel_type: Optional[FuelTypeField] = None
     drivetrain: Optional[DrivetrainField] = None
@@ -222,6 +226,10 @@ class Vehicle(BaseModel):
     variant: Optional[str] = None
 
     mass_lbs: Optional[float] = None
+    #: Energy the vehicle can draw between its highest and lowest allowed state
+    #: of charge, in kWh. Set it for BEVs and PHEVs. This is less than the
+    #: pack's total capacity.
+    usable_battery_capacity_kwh: Optional[float] = Field(default=None, gt=0)
     fuel_type: Optional[FuelTypeField] = None
     drivetrain: Optional[DrivetrainField] = None
     engine: Optional[str] = None
@@ -257,6 +265,7 @@ class Vehicle(BaseModel):
             year=config.year,
             variant=config.variant,
             mass_lbs=config.mass_lbs,
+            usable_battery_capacity_kwh=config.usable_battery_capacity_kwh,
             fuel_type=config.fuel_type,
             drivetrain=config.drivetrain,
             engine=config.engine,

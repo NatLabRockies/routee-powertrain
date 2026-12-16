@@ -138,12 +138,15 @@ class TestDigestSpec(TestCase):
         config = _golden_config(
             vehicle_description="A different description",
             mass_lbs=3500.0,
+            usable_battery_capacity_kwh=13.8,
             engine="4cyl",
             drivetrain="AWD",
             trim="sport",
             fuel_type="GASOLINE",
         )
         metadata = _golden_metadata(config)
+        for column in metadata.contract.feature_set.features:
+            column.type = "custom"
         stamp_digest(metadata, GOLDEN_FAKE_BYTES)
         self.assertEqual(metadata.model_digest, base.model_digest)
 
