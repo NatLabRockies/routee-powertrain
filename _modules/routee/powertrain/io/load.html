@@ -360,6 +360,7 @@ document.write(`
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">routee.powertrain.__about__</span><span class="w"> </span><span class="kn">import</span> <span class="n">MIGRATION_GUIDE_URL</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">routee.powertrain.core.composite</span><span class="w"> </span><span class="kn">import</span> <span class="n">composite_load_message</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">routee.powertrain.core.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">Model</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">routee.powertrain.core.year</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_year</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">routee.powertrain.registry.filtering</span><span class="w"> </span><span class="kn">import</span> <span class="n">VersionStrategy</span>
@@ -551,6 +552,18 @@ document.write(`
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">hits</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">hits</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">model_id</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">hits</span><span class="p">:</span>
+            <span class="n">members</span> <span class="o">=</span> <span class="n">registry</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+                <span class="n">make</span><span class="o">=</span><span class="n">make</span><span class="p">,</span>
+                <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
+                <span class="n">fuzzy</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">custom_filters</span><span class="o">=</span><span class="p">[</span><span class="k">lambda</span> <span class="n">m</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">composite_key</span> <span class="o">==</span> <span class="s2">"/"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()],</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">members</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="n">composite_load_message</span><span class="p">(</span>
+                        <span class="n">name_or_path</span><span class="p">,</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">model_id</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">members</span><span class="p">]</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No model found for '</span><span class="si">{</span><span class="n">name_or_path</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">"Ambiguous partial id '</span><span class="si">{</span><span class="n">name_or_path</span><span class="si">}</span><span class="s2">' — matched </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">hits</span><span class="p">)</span><span class="si">}</span><span class="s2"> models: "</span>

@@ -89,7 +89,8 @@ From August to December 2026 the library held a different set of models, with sl
 
 Other slug patterns you may see:
 
-- PHEV models carry the mode: `rf_charge_depleting_*`, `rf_charge_sustaining_*`
+- PHEV models carry the mode: `rf_charge_depleting_*`, `rf_charge_sustaining_*`. The same slug
+  without the mode, such as `rf_c3326385`, names the whole vehicle; routee-compass uses that one.
 - Thermal models: `rf_steady_thermal_*`, `rf_transient_thermal_*`
 - Probabilistic (NGBoost) models: `ngb_stochastic_*`
 

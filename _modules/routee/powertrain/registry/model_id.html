@@ -641,6 +641,11 @@ document.write(`
     <span class="c1">#: read from ``metadata.json``. ``None`` for models published before</span>
     <span class="c1">#: digests existed.</span>
     <span class="n">model_digest</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1">#: For a model that covers one state of its vehicle, such as one mode of a</span>
+    <span class="c1">#: PHEV, the key of the composite entry that names the whole vehicle, e.g.</span>
+    <span class="c1">#: ``chevrolet/volt_phev/2016/rf_c3326385``. Consumers that need the whole</span>
+    <span class="c1">#: vehicle, such as routee-compass, use this key.</span>
+    <span class="n">composite_key</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span>
@@ -664,6 +669,8 @@ document.write(`
             <span class="sa">f</span><span class="s2">"  engine:         </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
             <span class="sa">f</span><span class="s2">"  trim:           </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">trim</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
         <span class="p">]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">composite_key</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  composite_key:  </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">composite_key</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_digest</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="kn">from</span><span class="w"> </span><span class="nn">routee.powertrain.core.digest</span><span class="w"> </span><span class="kn">import</span> <span class="n">short_digest</span>
 

@@ -403,6 +403,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-derived-vehicle-slug">The derived <code class="docutils literal notranslate"><span class="pre">vehicle_slug</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-derived-config-slug">The derived <code class="docutils literal notranslate"><span class="pre">config_slug</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#train-and-publish">Train and Publish</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#publish-a-plug-in-hybrid">Publish a Plug-in Hybrid</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#load-it-back">Load It Back</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-s-in-metadata-json">What's in <code class="docutils literal notranslate"><span class="pre">metadata.json</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recording-provenance">Recording provenance</a></li>
@@ -550,6 +551,73 @@ pass <code class="docutils literal notranslate"><span class="pre">overwrite=True
 <p>Every <code class="docutils literal notranslate"><span class="pre">Model</span></code> also exposes its version-less identity as <code class="docutils literal notranslate"><span class="pre">model.key</span></code> (a
 <code class="docutils literal notranslate"><span class="pre">ModelKey</span></code>), available the moment it is trained — even before it is placed in a
 registry.</p>
+</section>
+<section id="publish-a-plug-in-hybrid">
+<h2>Publish a Plug-in Hybrid<a class="headerlink" href="#publish-a-plug-in-hybrid" title="Link to this heading">#</a></h2>
+<p>A plug-in hybrid has one model for each operating mode. Train both with the same features and set
+<code class="docutils literal notranslate"><span class="pre">powertrain_type</span></code> and <code class="docutils literal notranslate"><span class="pre">variant</span></code> to match the mode:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">powertrain_type</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">variant</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Charge depleting</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PHEV_EV_MODE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">charge_depleting</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Charge sustaining</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PHEV_HEV_MODE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">charge_sustaining</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Save both models, then add the composite entry that names the whole vehicle:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">depleting_id</span> <span class="o">=</span> <span class="n">depleting_model</span><span class="o">.</span><span class="n">save_to_registry</span><span class="p">(</span><span class="s2">"./my_local_registry"</span><span class="p">)</span>
+<span class="n">sustaining_id</span> <span class="o">=</span> <span class="n">sustaining_model</span><span class="o">.</span><span class="n">save_to_registry</span><span class="p">(</span><span class="s2">"./my_local_registry"</span><span class="p">)</span>
+
+<span class="n">phev_id</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">save_composite_to_registry</span><span class="p">(</span>
+    <span class="s2">"./my_local_registry"</span><span class="p">,</span>
+    <span class="s2">"phev"</span><span class="p">,</span>
+    <span class="p">{</span><span class="s2">"charge_depleting"</span><span class="p">:</span> <span class="n">depleting_id</span><span class="p">,</span> <span class="s2">"charge_sustaining"</span><span class="p">:</span> <span class="n">sustaining_id</span><span class="p">},</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">phev_id</span><span class="p">)</span>  <span class="c1"># chevrolet/volt_phev/2016/rf_c3326385/v1</span>
+</pre></div>
+</div>
+<p>The entry is a <code class="docutils literal notranslate"><span class="pre">metadata.json</span></code> with no model binary. Its <code class="docutils literal notranslate"><span class="pre">composite</span></code> section says what kind of entry
+it is, and gives the key, version and digest of each model, so one key always leads to a matching
+set:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"vehicle"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"powertrain_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PHEV"</span><span class="p">,</span><span class="w"> </span><span class="nt">"usable_battery_capacity_kwh"</span><span class="p">:</span><span class="w"> </span><span class="mf">13.8</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"composite"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"phev"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"charge_depleting"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"model_key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chevrolet/volt_phev/2016/rf_charge_depleting_c3326385"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"model_digest"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sha256:..."</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"charge_sustaining"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"model_key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chevrolet/volt_phev/2016/rf_charge_sustaining_c3326385"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"model_digest"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sha256:..."</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"model_key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chevrolet/volt_phev/2016/rf_c3326385"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The entry does not say when to switch between the models. The consumer decides that from <code class="docutils literal notranslate"><span class="pre">type</span></code>:
+for <code class="docutils literal notranslate"><span class="pre">phev</span></code>, routee-compass switches when the battery is empty.</p>
+<p>routee-compass uses this key. <code class="docutils literal notranslate"><span class="pre">pt.load_model()</span></code> loads one model at a time, so give it the id of one
+of the two models. Search results show the key of the whole vehicle as <code class="docutils literal notranslate"><span class="pre">ModelInfo.composite_key</span></code>.
+After you publish a new version of either model, call <code class="docutils literal notranslate"><span class="pre">save_composite_to_registry</span></code> again to add an
+entry for the new pair.</p>
 </section>
 <section id="load-it-back">
 <h2>Load It Back<a class="headerlink" href="#load-it-back" title="Link to this heading">#</a></h2>
@@ -728,7 +796,8 @@ package the <code class="docutils literal notranslate"><span class="pre">&lt;reg
 The maintainer-side upload and index-refresh scripts live at
 <code class="docutils literal notranslate"><span class="pre">scripts/upload_to_hf.py</span></code> and <code class="docutils literal notranslate"><span class="pre">scripts/build_hf_index.py</span></code> (with
 <code class="docutils literal notranslate"><span class="pre">scripts/upload_to_s3.py</span></code> and <code class="docutils literal notranslate"><span class="pre">scripts/build_s3_index.py</span></code> still there for the
-legacy S3 mirror).</p>
+legacy S3 mirror). Before uploading, run
+<code class="docutils literal notranslate"><span class="pre">scripts/build_composite_entries.py</span></code> to add any missing composite entries.</p>
 </section>
 </section>
 
@@ -800,6 +869,7 @@ legacy S3 mirror).</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-derived-vehicle-slug">The derived <code class="docutils literal notranslate"><span class="pre">vehicle_slug</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-derived-config-slug">The derived <code class="docutils literal notranslate"><span class="pre">config_slug</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#train-and-publish">Train and Publish</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#publish-a-plug-in-hybrid">Publish a Plug-in Hybrid</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#load-it-back">Load It Back</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-s-in-metadata-json">What's in <code class="docutils literal notranslate"><span class="pre">metadata.json</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recording-provenance">Recording provenance</a></li>
