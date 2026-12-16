@@ -55,6 +55,10 @@ NLR_LIBRARY_SOURCE = LegacySource(
 )
 
 
+# routee-transit ships its own transit bus models, so the library leaves them out.
+_EXCLUDED_PREFIX = "Transit_Bus_"
+
+
 # ---------------------------------------------------------------------------
 # Vehicle attribute extraction
 # ---------------------------------------------------------------------------
@@ -290,7 +294,6 @@ def _parse_library_filename(filename: str) -> VehicleIdentity:
     - Variants: ``*_Charge_Depleting.json``, ``*_Charge_Sustaining.json``,
       ``*_Stochastic.json``, ``*_steady.json``, ``*_transient.json``
     - Heavy-duty: ``Sleeper_*.json``, ``Daycab_*.json``
-    - Transit: ``Transit_Bus_*.json``
     - No-year models: ``BYD_ATTO_3.json``, ``Maruti_Swift_4cyl_2WD.json``, ...
     """
     stem = filename.removesuffix(".json")
@@ -344,18 +347,6 @@ def _parse_library_filename(filename: str) -> VehicleIdentity:
             variant=variant,
             engine=power_rating or None,
             trim=cab_type,
-        )
-
-    # --- Transit Bus ---
-    if stem.startswith("Transit_Bus_"):
-        rest = stem.removeprefix("Transit_Bus_")
-        bus_type = rest.lower().replace(" ", "_")
-        model = f"40_foot_{bus_type}" if bus_type != "default" else "40_foot"
-        return VehicleIdentity(
-            make="generic_transit",
-            model=model,
-            year="2020-2025",
-            variant=variant,
         )
 
     # --- Standard vehicles: try to extract year from prefix ---
@@ -589,7 +580,9 @@ def convert_library(
     output_dir: Path,
 ) -> List[Path]:
     """
-    Convert all legacy JSON models in *input_dir* using NREL library naming.
+    Convert the legacy JSON models in *input_dir* using NREL library naming.
+
+    Transit bus models are skipped.
 
     Returns list of all created model directories.
     """
@@ -601,6 +594,9 @@ def convert_library(
         return all_created
 
     for json_path in json_files:
+        if json_path.name.startswith(_EXCLUDED_PREFIX):
+            log.info("Skipping %s", json_path.name)
+            continue
         log.info("Converting %s ...", json_path.name)
         try:
             identity = _parse_library_filename(json_path.name)

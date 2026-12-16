@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Removed
+
+- The electric and diesel transit buses (`generic_transit/...`) are no longer in the HuggingFace
+  library, and `scripts/convert_nlr_library.py` skips them.
+  [routee-transit](https://github.com/NatLabRockies/routee-transit) ships its own transit bus
+  models; use those instead. To keep using the removed models, set
+  `ROUTEE_HF_REVISION=24d4ec3405e42e0357a27336e18b1971f65ed966`.
+
 ## [2.2.0]
 
 ```{warning}
