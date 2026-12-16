@@ -257,6 +257,11 @@ class ModelInfo(BaseModel):
     #: read from ``metadata.json``. ``None`` for models published before
     #: digests existed.
     model_digest: Optional[str] = None
+    #: For a model that covers one state of its vehicle, such as one mode of a
+    #: PHEV, the key of the composite entry that names the whole vehicle, e.g.
+    #: ``chevrolet/volt_phev/2016/rf_c3326385``. Consumers that need the whole
+    #: vehicle, such as routee-compass, use this key.
+    composite_key: Optional[str] = None
 
     def __repr__(self) -> str:
         lines = [
@@ -280,6 +285,8 @@ class ModelInfo(BaseModel):
             f"  engine:         {self.engine}",
             f"  trim:           {self.trim}",
         ]
+        if self.composite_key is not None:
+            lines.append(f"  composite_key:  {self.composite_key}")
         if self.model_digest is not None:
             from routee.powertrain.core.digest import short_digest
 

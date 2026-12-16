@@ -17,7 +17,7 @@ from routee.powertrain.registry.default import (
     DEFAULT_HF_REPO_TYPE,
 )
 from routee.powertrain.registry.entry import (
-    model_info_from_metadata,
+    model_infos_from_entries,
     parse_model_id_from_metadata_key,
 )
 from routee.powertrain.registry.filtering import (
@@ -274,19 +274,20 @@ def build_index(
 
     log.info("Scanning %s/%s for models...", repo_id, registry._repo_prefix())
 
-    models = []
+    entries = []
     for path in registry._list_metadata_paths():
         try:
             model_id = parse_model_id_from_metadata_key(path, registry._repo_prefix())
-            data = registry._fetch_bytes(path)
-            metadata_dict = json.loads(data)
+            metadata_dict = json.loads(registry._fetch_bytes(path))
             # path is the directory (the metadata path without /metadata.json)
             dir_path = path[: -len(f"/{METADATA_FILENAME}")]
-            info = model_info_from_metadata(metadata_dict, model_id, dir_path)
-            models.append(info.model_dump(mode="json"))
+            entries.append((metadata_dict, model_id, dir_path))
         except Exception:
             log.warning("Skipping unreadable registry entry: %s", path, exc_info=True)
             continue
+    models = [
+        info.model_dump(mode="json") for info in model_infos_from_entries(entries)
+    ]
 
     index = {
         "schema_version": schema_version,

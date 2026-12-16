@@ -12,7 +12,7 @@ from routee.powertrain.io.archive import (
     METADATA_FILENAME,
 )
 from routee.powertrain.registry.entry import (
-    model_info_from_metadata,
+    model_infos_from_entries,
     parse_model_id_from_metadata_key,
     VERSION_RE,
 )
@@ -276,18 +276,19 @@ def build_index(
     log = logging.getLogger(__name__)
     log.info("Scanning s3://%s/%s for models...", bucket, registry._s3_prefix())
 
-    models = []
+    entries = []
     for key in registry._list_metadata_keys():
         try:
             model_id = _parse_model_id_from_key(key, schema_version, root_prefix)
-            data = registry._fetch_bytes(key)
-            metadata_dict = json.loads(data)
+            metadata_dict = json.loads(registry._fetch_bytes(key))
             # path is the directory prefix (key without /metadata.json)
             dir_key = key[: -len(f"/{METADATA_FILENAME}")]
-            info = model_info_from_metadata(metadata_dict, model_id, dir_key)
-            models.append(info.model_dump(mode="json"))
+            entries.append((metadata_dict, model_id, dir_key))
         except Exception:
             continue
+    models = [
+        info.model_dump(mode="json") for info in model_infos_from_entries(entries)
+    ]
 
     index = {
         "schema_version": schema_version,

@@ -38,6 +38,7 @@ from typing import Dict, List, Optional
 from convert_legacy_models import VehicleIdentity, convert_legacy_json
 
 from routee.powertrain.core.provenance import LegacySource
+from routee.powertrain.io.composite import save_all_composites_to_registry
 
 log = logging.getLogger(__name__)
 
@@ -582,7 +583,8 @@ def convert_library(
     """
     Convert the legacy JSON models in *input_dir* using NREL library naming.
 
-    Transit bus models are skipped.
+    Transit bus models are skipped. Each PHEV also gets a composite entry that
+    points to its two models.
 
     Returns list of all created model directories.
     """
@@ -613,6 +615,9 @@ def convert_library(
             all_created.extend(created)
         except Exception:
             log.exception("Failed to convert %s", json_path.name)
+
+    for entry_id in save_all_composites_to_registry(output_dir):
+        log.info("Added composite entry %s", entry_id)
 
     return all_created
 

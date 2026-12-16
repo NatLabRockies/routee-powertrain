@@ -30,6 +30,8 @@ __all__ = [
     "load_model",
     "load_sample_route",
     "save_to_registry",
+    "save_composite_to_registry",
+    "CompositeMetadata",
     "visualize_features",
     "check_physics",
     "check_model",
@@ -42,6 +44,7 @@ __all__ = [
     "convert_legacy_model",
 ]
 
+from .core.composite import CompositeMetadata
 from .core.digest import compute_model_digest, hash_dataframe
 from .core.drivetrain import Drivetrain
 from .core.features import DataColumn, FeatureSet, Constraints, TargetSet
@@ -59,6 +62,7 @@ from .core.provenance import (
 from .core.metadata import Metadata, EstimatorInfo
 from .core.powertrain_type import PowertrainType
 from .io.archive import save_to_registry
+from .io.composite import save_composite_to_registry
 from .io.legacy import convert_legacy_model
 from .io.load import (
     list_available_models,

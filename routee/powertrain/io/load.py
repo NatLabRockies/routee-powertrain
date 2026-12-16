@@ -5,6 +5,7 @@ from typing import Callable, List, Optional, Sequence, Union
 import pandas as pd
 
 from routee.powertrain.__about__ import MIGRATION_GUIDE_URL
+from routee.powertrain.core.composite import composite_load_message
 from routee.powertrain.core.model import Model
 from routee.powertrain.core.year import parse_year
 from routee.powertrain.registry.filtering import VersionStrategy
@@ -190,6 +191,18 @@ def _resolve_load_target(name_or_path: str, registry: ModelRegistry) -> ModelId:
         if len(hits) == 1:
             return hits[0].model_id
         if not hits:
+            members = registry.query(
+                make=make,
+                model=model,
+                fuzzy=False,
+                custom_filters=[lambda m: m.composite_key == "/".join(parts).lower()],
+            )
+            if members:
+                raise ValueError(
+                    composite_load_message(
+                        name_or_path, [str(m.model_id) for m in members]
+                    )
+                )
             raise ValueError(f"No model found for '{name_or_path}'")
         raise ValueError(
             f"Ambiguous partial id '{name_or_path}' — matched {len(hits)} models: "

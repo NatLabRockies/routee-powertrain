@@ -1,11 +1,15 @@
 from __future__ import annotations
 
+import logging
 import re
-from typing import Sequence
+from typing import Iterable, List, Sequence
 
+from routee.powertrain.core.composite import CompositeMetadata, is_composite_entry
 from routee.powertrain.core.year import parse_year
 from routee.powertrain.io.archive import METADATA_FILENAME
 from routee.powertrain.registry.model_id import ModelId, ModelInfo
+
+log = logging.getLogger(__name__)
 
 # Pattern to extract the version from a path segment like "v1", "v2".
 VERSION_RE = re.compile(r"^v(\d+)$")
@@ -132,3 +136,37 @@ def model_info_from_metadata(
         trim=vehicle.get("trim"),
         model_digest=metadata_dict.get("model_digest"),
     )
+
+
+def model_infos_from_entries(
+    entries: Iterable[tuple[dict, ModelId, str]],
+) -> List[ModelInfo]:
+    """
+    Summarize the models of a registry from all of its entries.
+
+    Composite entries have no estimator, so they are not returned. Each one
+    instead sets ``composite_key`` on the models it points to.
+
+    Args:
+        entries: the parsed ``metadata.json``, ModelId and backend-specific path
+            of each entry. An entry that cannot be read is skipped with a
+            warning.
+
+    Returns: one ModelInfo per model, in the order given
+    """
+    infos: List[ModelInfo] = []
+    composite_keys: dict[str, str] = {}
+    for metadata_dict, model_id, path in entries:
+        try:
+            if is_composite_entry(metadata_dict):
+                entry = CompositeMetadata.model_validate(metadata_dict)
+                for reference in entry.composite.models.values():
+                    composite_keys[reference.path] = entry.model_key
+            else:
+                infos.append(model_info_from_metadata(metadata_dict, model_id, path))
+        except Exception:
+            log.warning("Skipping unreadable registry entry: %s", path, exc_info=True)
+
+    for info in infos:
+        info.composite_key = composite_keys.get(info.model_id.to_path())
+    return infos
