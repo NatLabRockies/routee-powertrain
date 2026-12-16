@@ -18,9 +18,11 @@ model may charge less for a climb than the height gained, return more energy on
 a descent than the hill contains, or price a hill and its return leg below flat
 ground.
 
-**CNN models read the previous four links of a trip.** Give them whole trips in
-driving order. A lone link, or a trip with links shuffled or missing, is not the
-input they were trained on.
+**CNN models are not in the current library.** The ones published in August 2026
+took link length as an input and were trained only on short links. On links of
+several miles most were wrong by a factor of five or more, or predicted negative
+energy. If you train one with `CNNTrainer`, give it whole trips in driving order
+and check it on links as long as the ones you will use it on.
 
 Run `routee-powertrain validate-physics <model>` to see which physical checks a
 specific model passes on a synthetic sweep of links.
@@ -61,7 +63,7 @@ existed loads as) or `"none"`. Set it at training time on the `ModelConfig`
 for an estimator whose outputs are bounded by construction, or at runtime:
 
 ```python
-model = pt.load_model("chevrolet/bolt_bev/2017/rf_base_fe510e40")
+model = pt.load_model("chevrolet/bolt_bev/2017/rf_c3326385")
 model.metadata.contract.output_guardrail = "none"
 ```
 
@@ -74,7 +76,7 @@ raw = model.estimator.predict(links_df, model.metadata.config)
 And the band itself is public, so a caller can see where the clamp would bind:
 
 ```python
-floor, ceiling = pt.physical_bounds(links_df, model.metadata.config)["electric_kwh"]
+floor, ceiling = pt.physical_bounds(links_df, model.metadata.config)["kwh"]
 ```
 
 The floor is the validation floor described above; the guardrail applies only

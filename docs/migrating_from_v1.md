@@ -51,8 +51,8 @@ v2 resolves models through a [registry](publishing_a_model.md) using a structure
 
 ```python
 # v2
-model = pt.load_model("toyota/camry_ice/2016/rf_base_fe510e40")       # latest version
-model = pt.load_model("toyota/camry_ice/2016/rf_base_fe510e40/v1")    # pinned version
+model = pt.load_model("toyota/camry_ice/2016/rf_c3326385")       # latest version
+model = pt.load_model("toyota/camry_ice/2016/rf_c3326385/v1")    # pinned version
 ```
 
 Rather than translating names by hand, search the registry:
@@ -72,20 +72,20 @@ v1 packed **every** feature set into a single file and
 picked an estimator at predict time based on which columns you passed. v2 publishes **one model per
 feature set**, so a v1 model typically maps to three v2 models:
 
-| v1 feature set                           | closest v2 `config_slug` | v2 features                                         |
-| ---------------------------------------- | ------------------------ | --------------------------------------------------- |
-| `speed_mph`                              | `rf_base_67ae9982`       | speed, distance                                     |
-| `speed_mph & grade_percent`              | `rf_base_fe510e40`       | speed, grade, distance                              |
-| `speed_mph & grade_percent & turn_angle` | `rf_base_d8b7ef3c`       | speed, grade, distance, link time/sinuosity/bearing |
+| v1 feature set                           | v2 `config_slug` |
+| ---------------------------------------- | ---------------- |
+| `speed_mph`                              | `rf_db8522fb`    |
+| `speed_mph & grade_percent`              | `rf_c3326385`    |
+| `speed_mph & grade_percent & turn_angle` | `rf_b80965c8`    |
 
-Pick the one whose features match the columns you actually have. `rf_base_fe510e40` (speed and
-grade) is the closest match to what v1 usually selected. Note that every current config takes
-distance as a feature, and names grade `grade_pct` rather than `grade_percent`.
+Pick the one whose features match the columns you actually have. `rf_c3326385` (speed and grade) is
+the closest match to what v1 usually selected.
 
-The slug is a hash of the feature set, so it changes when the feature set does. Slugs seen in
-older documentation (`rf_c3326385`, `rf_db8522fb`, `rf_b80965c8`) are what
-[`convert-v1`](#4-convert-your-own-v1-model-files) mints for a converted v1 feature set; they are
-not the slugs the current published library uses.
+```{note}
+From August to December 2026 the library held a different set of models, with slugs such as
+`rf_base_fe510e40` and `cnn_base_fe510e40`. They were withdrawn in 2.1.1: see
+[Moving off the August 2026 models](#moving-off-the-august-2026-models).
+```
 
 Other slug patterns you may see:
 
@@ -242,3 +242,28 @@ Worth knowing about even though nothing forces you to use it:
 - [ ] Replace `Model.from_dict` / `to_dict` / `from_url`, smartcore, the sklearn native estimator,
       and `port_to_c`
 - [ ] Custom `Trainer` subclasses: add `required_extra_columns` and `split_grouping_column`
+
+## Moving off the August 2026 models
+
+The models published in August 2026 were withdrawn because the gasoline, hybrid and
+charge-sustaining plug-in models barely responded to road grade, and the CNN models were wrong on
+long links. The models they had replaced are back.
+
+| August 2026 `config_slug`               | use instead   | features                                   |
+| --------------------------------------- | ------------- | ------------------------------------------ |
+| `rf_base_67ae9982`, `cnn_base_67ae9982` | `rf_db8522fb` | `speed_mph`                                |
+| `rf_base_fe510e40`, `cnn_base_fe510e40` | `rf_c3326385` | `speed_mph`, `grade_percent`               |
+| `rf_base_d8b7ef3c`, `cnn_base_d8b7ef3c` | `rf_b80965c8` | `speed_mph`, `grade_percent`, `turn_angle` |
+
+- Rename the input columns: `grade_pct` is `grade_percent` and `distance_mi` is `distance`. Distance
+  is no longer a feature, so lookup tables do not need a range for it.
+- Output columns change too: `fuel_gge` is `gge` and `electric_kwh` is `kwh`.
+- Some vehicle names differ, for example `toyota/prius_hev` is `toyota/prius_two_hev`. Find yours
+  with `pt.query_available_models(make="toyota", model="prius")`.
+- The 2022 Toyota RAV4 XLE and 2026 Chrysler Pacifica have no replacement yet.
+
+To reproduce earlier results, pin the library to the old state:
+
+```bash
+export ROUTEE_HF_REVISION=2f40c45c37411b4e7c8b2400fccefddebd52fd7f
+```

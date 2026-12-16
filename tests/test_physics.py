@@ -379,7 +379,7 @@ class TestPhysicsCLI(unittest.TestCase):
         self.out_path.mkdir(exist_ok=True)
         self.bundled = (
             "routee/powertrain/resources/bundled_registry/v2"
-            "/toyota/rav4_xle_ice/2022/rf_fe510e40/v1"
+            "/toyota/camry_ice/2016/rf_c3326385/v1"
         )
 
     def tearDown(self):
@@ -422,7 +422,7 @@ class TestPhysicsCLI(unittest.TestCase):
 
         rows = list(csv.DictReader(csv_path.read_text().splitlines()))
         self.assertEqual(len(rows), 1)
-        self.assertEqual(rows[0]["model_key"], "toyota/rav4_xle_ice/2022/rf_fe510e40")
+        self.assertEqual(rows[0]["model_key"], "toyota/camry_ice/2016/rf_c3326385")
 
     def test_fail_on_violation_gates_only_when_asked(self):
         # The bundled model violates round-trip convexity, so this is a real

@@ -69,7 +69,7 @@ Package source lives under `routee/powertrain/`.
 The Registry system abstracts model discovery and retrieval, allowing pre-trained models to be served from HuggingFace Hub, S3, or the local filesystem with an identical API. All three read the **same tree**, so a `ModelId` path means the same thing everywhere.
 
 - **Directory/bucket/repo layout**: `<root>/<schema_version>/<make>/<vehicle_slug>/<year>/<config_slug>/v<N>/` containing `metadata.json` + a binary estimator file (e.g. `model.onnx` or a `.joblib` blob)
-- **Bundled models**: `routee/powertrain/resources/bundled_registry/v2/` (currently `toyota/rav4_xle_ice` 2022 `rf_fe510e40/v1` and `polestar/2_bev` 2023 `rf_base_fe510e40/v1` — the derived slug for a random forest over speed, grade & distance). Both carry `mass_lbs`, so the mass-dependent physics checks apply to them.
+- **Bundled models**: `routee/powertrain/resources/bundled_registry/v2/` (currently `toyota/camry_ice` 2016 and `chevrolet/bolt_bev` 2017, both `rf_c3326385/v1` — the derived slug for a random forest over speed & grade). Both carry `mass_lbs`, so the mass-dependent physics checks apply to them.
 - **Public entry points** (in `io/load.py`):
   - `list_available_models(registry=None, version_strategy="latest")` — Returns all `ModelId`s. `version_strategy="all"` returns every version; default keeps only the latest per `(make, vehicle_slug, year, config_slug)` group.
   - `query_available_models(...)` — Filtered search returning `ModelInfo` objects; supports fuzzy matching (`fuzzy=True`, `fuzzy_threshold=80`) and the same filter set as `filter_models()`.
