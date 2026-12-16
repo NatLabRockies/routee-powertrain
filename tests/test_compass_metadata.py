@@ -28,7 +28,7 @@ def test_bundled_models_carry_types_and_capacity():
         types = [f.type for f in metadata.contract.feature_set.features]
         assert types == ["speed", "grade"]
         assert metadata.contract.distance.type == "distance"
-    assert bolt.vehicle.usable_battery_capacity_kwh == pytest.approx(55.8)
+    assert bolt.vehicle.usable_battery_capacity_kwh == 60.0
     assert camry.vehicle.usable_battery_capacity_kwh is None
 
 

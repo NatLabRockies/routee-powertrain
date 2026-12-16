@@ -20,8 +20,10 @@ To keep using them, set `ROUTEE_HF_REVISION=2f40c45c37411b4e7c8b2400fccefddebd52
 - `usable_battery_capacity_kwh` on `ModelConfig`, `Vehicle` and `ModelInfo`: the energy between a
   BEV or PHEV's highest and lowest allowed state of charge.
 - Both are optional and neither is part of the model digest. Every feature in the library is now
-  tagged, and every BEV and PHEV has a capacity from its FASTSim vehicle file except the 2020
-  Chevrolet Bolt and the electric transit bus, which have no such file.
+  tagged, and every BEV and PHEV has a capacity except the electric transit bus. 18 come from the
+  vehicle's FASTSim file. Eight use published figures because the FASTSim file has the wrong pack or
+  does not exist: BMW i3 REx, Chevrolet Bolt (2017 and 2020), Chevrolet Spark EV, Cupra Born, Ford
+  F-150 Lightning, Mini Cooper SE and Tesla Model 3.
 
 ### Changed
 
