@@ -12,6 +12,9 @@ class PowertrainType(Enum):
     PHEV_EV_MODE = 4
     PHEV_HEV_MODE = 5
     HEAVY_DUTY = 6
+    #: A whole plug-in hybrid. Only PHEV library entries use it; each model
+    #: covers one operating mode and uses ``PHEV_EV_MODE`` or ``PHEV_HEV_MODE``.
+    PHEV = 7
 
     @classmethod
     def from_string(cls, s: Optional[str]) -> PowertrainType:

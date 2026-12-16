@@ -10,8 +10,9 @@ from routee.powertrain.io.archive import (
     METADATA_FILENAME,
 )
 from routee.powertrain.core.metadata import SCHEMA_VERSION_STRING
+from routee.powertrain.core.phev import is_phev_entry
 from routee.powertrain.registry.entry import (
-    model_info_from_metadata,
+    model_infos_from_entries,
     parse_model_id_from_segments,
     VERSION_RE,
 )
@@ -74,18 +75,17 @@ class LocalRegistry(ModelRegistry):
         if not schema_root.exists():
             return []
 
-        results: List[ModelInfo] = []
+        entries = []
         for meta_path in sorted(schema_root.glob(f"**/{METADATA_FILENAME}")):
             model_dir = meta_path.parent
             try:
                 model_id = _parse_model_id_from_path(model_dir, schema_root)
                 metadata_dict = read_directory_metadata(model_dir)
                 rel_path = str(model_dir.relative_to(self.root))
-                info = model_info_from_metadata(metadata_dict, model_id, rel_path)
-                results.append(info)
+                entries.append((metadata_dict, model_id, rel_path))
             except Exception:
                 continue  # skip malformed entries
-        return results
+        return model_infos_from_entries(entries)
 
     def list_models(
         self,
@@ -100,7 +100,8 @@ class LocalRegistry(ModelRegistry):
             model_dir = meta_path.parent
             try:
                 model_id = _parse_model_id_from_path(model_dir, schema_root)
-                results.append(model_id)
+                if not is_phev_entry(read_directory_metadata(model_dir)):
+                    results.append(model_id)
             except Exception:
                 continue
         if version_strategy == "latest":

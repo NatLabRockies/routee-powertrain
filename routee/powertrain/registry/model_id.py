@@ -257,6 +257,10 @@ class ModelInfo(BaseModel):
     #: read from ``metadata.json``. ``None`` for models published before
     #: digests existed.
     model_digest: Optional[str] = None
+    #: For a PHEV mode model, the key of the library entry that pairs it with
+    #: the other mode, e.g. ``chevrolet/volt_phev/2016/rf_c3326385``. Consumers
+    #: that need the whole vehicle, such as routee-compass, use this key.
+    phev_key: Optional[str] = None
 
     def __repr__(self) -> str:
         lines = [
@@ -280,6 +284,8 @@ class ModelInfo(BaseModel):
             f"  engine:         {self.engine}",
             f"  trim:           {self.trim}",
         ]
+        if self.phev_key is not None:
+            lines.append(f"  phev_key:       {self.phev_key}")
         if self.model_digest is not None:
             from routee.powertrain.core.digest import short_digest
 

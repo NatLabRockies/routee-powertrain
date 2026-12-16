@@ -143,6 +143,54 @@ Every `Model` also exposes its version-less identity as `model.key` (a
 `ModelKey`), available the moment it is trained — even before it is placed in a
 registry.
 
+## Publish a Plug-in Hybrid
+
+A plug-in hybrid has one model for each operating mode. Train both with the same features and set
+`powertrain_type` and `variant` to match the mode:
+
+| Mode              | `powertrain_type` | `variant`           |
+| ----------------- | ----------------- | ------------------- |
+| Charge depleting  | `PHEV_EV_MODE`    | `charge_depleting`  |
+| Charge sustaining | `PHEV_HEV_MODE`   | `charge_sustaining` |
+
+Save both models, then add the entry that names the whole vehicle:
+
+```python
+depleting_id = depleting_model.save_to_registry("./my_local_registry")
+sustaining_id = sustaining_model.save_to_registry("./my_local_registry")
+
+phev_id = pt.save_phev_to_registry("./my_local_registry", depleting_id, sustaining_id)
+print(phev_id)  # chevrolet/volt_phev/2016/rf_c3326385/v1
+```
+
+The entry is a `metadata.json` with no model binary. Its `modes` section holds the key, version and
+digest of each model, so one key always leads to a matching pair:
+
+```json
+{
+  "vehicle": { "powertrain_type": "PHEV", "usable_battery_capacity_kwh": 13.8 },
+  "modes": {
+    "charge_depleting": {
+      "model_key": "chevrolet/volt_phev/2016/rf_charge_depleting_c3326385",
+      "version": 1,
+      "model_digest": "sha256:..."
+    },
+    "charge_sustaining": {
+      "model_key": "chevrolet/volt_phev/2016/rf_charge_sustaining_c3326385",
+      "version": 1,
+      "model_digest": "sha256:..."
+    }
+  },
+  "schema_version": 2,
+  "model_key": "chevrolet/volt_phev/2016/rf_c3326385"
+}
+```
+
+routee-compass uses this key. `pt.load_model()` loads one mode at a time, so give it the id of a
+mode model. Search results show the key of the whole vehicle as `ModelInfo.phev_key`. After you
+publish a new version of either model, call `save_phev_to_registry` again to add an entry for the
+new pair.
+
 ## Load It Back
 
 There are two equivalent ways to load a model from the registry you just
@@ -286,4 +334,5 @@ package the `<registry_root>/v2/...` directory (or zip it) and hand it off.
 The maintainer-side upload and index-refresh scripts live at
 `scripts/upload_to_hf.py` and `scripts/build_hf_index.py` (with
 `scripts/upload_to_s3.py` and `scripts/build_s3_index.py` still there for the
-legacy S3 mirror).
+legacy S3 mirror). Before uploading, run `scripts/build_phev_entries.py` to add
+any missing plug-in hybrid entries.

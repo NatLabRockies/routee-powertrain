@@ -414,6 +414,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <ul class="feature-list">
           ${(model.feature_names || []).map(f => `<li>${f}</li>`).join('') || '<li>No features listed</li>'}
         </ul>
+        ${model.phev_key ? `<div style="font-size: 0.85rem;"><strong>Whole vehicle, for routee-compass:</strong> <code>${model.phev_key}</code></div>` : ''}
         <div class="snippet-wrapper">
           <button class="copy-btn">Copy</button>
           <div class="snippet-box">${highlightPySnippet(model.pySnippet)}</div>
